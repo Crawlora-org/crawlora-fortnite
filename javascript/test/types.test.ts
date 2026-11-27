@@ -12,7 +12,7 @@ const rawText: Promise<string> = client.request("fortnite-ecosystem-metric", {"i
 void rawText;
 
 
-void client.enums();
-void client.request("fortnite-enums");
+void client.emergencyNotices();
+void client.request("fortnite-emergency-notices");
 // @ts-expect-error The selected operation requires its documented params.
 void client.ecosystemMetric();

@@ -1,6 +1,6 @@
 # Crawlora Fortnite API client for Java
 
-The official Java client for Crawlora's hosted Fortnite API. It exposes 10 endpoints covering public island discovery, genres, rankings, and engagement metrics. Requests use your `x-api-key`; the client does not connect to the upstream site directly.
+The official Java client for Crawlora's hosted Fortnite API. It exposes 17 endpoints covering public island discovery, genres, rankings, and engagement metrics. Requests use your `x-api-key`; the client does not connect to the upstream site directly.
 
 ## Install
 
@@ -8,7 +8,7 @@ The official Java client for Crawlora's hosted Fortnite API. It exposes 10 endpo
 <dependency>
   <groupId>net.crawlora</groupId>
   <artifactId>crawlora-fortnite</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 
@@ -39,7 +39,10 @@ Browse every route included in this Java package. The [endpoint reference](https
 | --- | --- | --- | --- |
 | `GET` | `/fortnite/ecosystem-metric` | `fortnite-ecosystem-metric` | Get one Fortnite ecosystem metric |
 | `GET` | `/fortnite/ecosystem-metrics` | `fortnite-ecosystem-metrics` | Get Fortnite ecosystem metrics |
+| `GET` | `/fortnite/emergency-notices` | `fortnite-emergency-notices` | Get Fortnite emergency service notices |
 | `GET` | `/fortnite/enums` | `fortnite-enums` | List Fortnite metric enums |
+| `GET` | `/fortnite/game-content` | `fortnite-game-content` | Get any Fortnite game-content section |
+| `GET` | `/fortnite/game-content-keys` | `fortnite-game-content-keys` | List Fortnite game-content keys |
 | `GET` | `/fortnite/genre-rankings` | `fortnite-genre-rankings` | Get rankings for a Fortnite genre |
 | `GET` | `/fortnite/genres` | `fortnite-genres` | List Fortnite genres |
 | `GET` | `/fortnite/island` | `fortnite-island` | Get a Fortnite island |
@@ -47,6 +50,10 @@ Browse every route included in this Java package. The [endpoint reference](https
 | `GET` | `/fortnite/island-metrics` | `fortnite-island-metrics` | Get Fortnite island metrics |
 | `GET` | `/fortnite/island-rankings` | `fortnite-island-rankings` | Get Fortnite island rankings |
 | `GET` | `/fortnite/islands` | `fortnite-islands` | Discover Fortnite islands |
+| `GET` | `/fortnite/news` | `fortnite-news` | Get Fortnite in-game news |
+| `GET` | `/fortnite/playlist-info` | `fortnite-playlist-info` | Get Fortnite playlist information |
+| `GET` | `/fortnite/shop-sections` | `fortnite-shop-sections` | Get Fortnite item shop section layout |
+| `GET` | `/fortnite/tournament-info` | `fortnite-tournament-info` | Get Fortnite tournament display information |
 
 ## Links
 

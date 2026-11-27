@@ -1,6 +1,6 @@
 {
   "name": "crawlora/fortnite",
-  "description": "Crawlora Fortnite API client with 10 endpoints for public island discovery, genres, rankings, and engagement metrics",
+  "description": "Crawlora Fortnite API client with 17 endpoints for public island discovery, genres, rankings, and engagement metrics",
   "keywords": [
     "crawlora",
     "api-client",

@@ -26,7 +26,7 @@ test("serializes required query/path values, adds API key and platform User-Agen
   await client.request("fortnite-ecosystem-metric", {"interval": "day", "metric": "in-client-peak-ccu"});
   assert.match(seen.url, /\/fortnite\/ecosystem\-metric/);
   assert.equal(seen.headers["x-api-key"], "secret");
-  assert.equal(seen.headers["user-agent"], "crawlora-fortnite-js/0.1.0");
+  assert.equal(seen.headers["user-agent"], "crawlora-fortnite-js/0.2.0");
 });
 
 test("allows caller User-Agent override and response text mode", async () => {

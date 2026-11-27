@@ -9,14 +9,54 @@ export interface ModelAppResponse {
   "msg"?: unknown;
 }
 
+export interface ModelFortniteGameContentResponse {
+  "data"?: unknown;
+  "key"?: string;
+  "lang"?: string;
+  "locale"?: string;
+  "page_last_modified"?: string;
+  "source_url"?: string;
+}
+
 export interface ModelFortniteResponse {
   "data"?: Record<string, unknown>;
   "source_url"?: string;
 }
 
+export interface ModelFortniteGameContentKeysResponse {
+  "active_date"?: string;
+  "keys"?: Array<ModelFortniteGameContentKey>;
+  "lang"?: string;
+  "langs"?: Array<ModelFortniteGameContentLang>;
+  "last_modified"?: string;
+  "locale"?: string;
+  "news_sections"?: Array<string>;
+  "source_url"?: string;
+  "template_name"?: string;
+  "title"?: string;
+}
+
+export interface ModelFortniteGameContentLang {
+  "lang"?: string;
+  "locale"?: string;
+}
+
+export interface ModelFortniteGameContentKey {
+  "active_date"?: string;
+  "fields"?: Array<string>;
+  "key"?: string;
+  "last_modified"?: string;
+  "locale"?: string;
+  "template_name"?: string;
+  "title"?: string;
+  "type"?: string;
+}
+
 export interface ModelFortniteEnumsResponse {
   "ecosystem_metric_paths"?: Array<string>;
   "ecosystem_metrics"?: Array<string>;
+  "game_content_langs"?: Array<string>;
+  "game_news_sections"?: Array<string>;
   "intervals"?: Array<string>;
   "island_metric_paths"?: Array<string>;
   "island_metrics"?: Array<string>;
@@ -38,8 +78,24 @@ export interface FortniteEcosystemMetricsParams {
   "to"?: string;
 }
 
+export type FortniteEmergencyNoticesResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFortniteGameContentResponse }>;
+export interface FortniteEmergencyNoticesParams {
+  "lang"?: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant";
+}
+
 export type FortniteEnumsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFortniteEnumsResponse }>;
 export interface FortniteEnumsParams {
+}
+
+export type FortniteGameContentResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFortniteGameContentResponse }>;
+export interface FortniteGameContentParams {
+  "key": string;
+  "lang"?: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant";
+}
+
+export type FortniteGameContentKeysResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFortniteGameContentKeysResponse }>;
+export interface FortniteGameContentKeysParams {
+  "lang"?: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant";
 }
 
 export type FortniteGenreRankingsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFortniteResponse }>;
@@ -92,10 +148,34 @@ export interface FortniteIslandsParams {
   "size"?: number;
 }
 
+export type FortniteNewsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFortniteGameContentResponse }>;
+export interface FortniteNewsParams {
+  "lang"?: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant";
+  "section"?: "battleroyalenewsv2" | "battleroyalenews" | "creativenewsv2" | "creativenews" | "savetheworldnews";
+}
+
+export type FortnitePlaylistInfoResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFortniteGameContentResponse }>;
+export interface FortnitePlaylistInfoParams {
+  "lang"?: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant";
+}
+
+export type FortniteShopSectionsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFortniteGameContentResponse }>;
+export interface FortniteShopSectionsParams {
+  "lang"?: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant";
+}
+
+export type FortniteTournamentInfoResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFortniteGameContentResponse }>;
+export interface FortniteTournamentInfoParams {
+  "lang"?: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant";
+}
+
 export interface FortniteService {
   ecosystemMetric<T = FortniteEcosystemMetricResponse>(params: FortniteEcosystemMetricParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   ecosystemMetrics<T = FortniteEcosystemMetricsResponse>(params: FortniteEcosystemMetricsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  emergencyNotices<T = FortniteEmergencyNoticesResponse>(params?: FortniteEmergencyNoticesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   enums<T = FortniteEnumsResponse>(params?: FortniteEnumsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  gameContent<T = FortniteGameContentResponse>(params: FortniteGameContentParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  gameContentKeys<T = FortniteGameContentKeysResponse>(params?: FortniteGameContentKeysParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   genreRankings<T = FortniteGenreRankingsResponse>(params: FortniteGenreRankingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   genres<T = FortniteGenresResponse>(params?: FortniteGenresParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   island<T = FortniteIslandResponse>(params: FortniteIslandParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -103,6 +183,10 @@ export interface FortniteService {
   islandMetrics<T = FortniteIslandMetricsResponse>(params: FortniteIslandMetricsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   islandRankings<T = FortniteIslandRankingsResponse>(params: FortniteIslandRankingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   islands<T = FortniteIslandsResponse>(params?: FortniteIslandsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  news<T = FortniteNewsResponse>(params?: FortniteNewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  playlistInfo<T = FortnitePlaylistInfoResponse>(params?: FortnitePlaylistInfoParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  shopSections<T = FortniteShopSectionsResponse>(params?: FortniteShopSectionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tournamentInfo<T = FortniteTournamentInfoResponse>(params?: FortniteTournamentInfoParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface CrawloraGeneratedGroups {
@@ -112,7 +196,10 @@ export interface CrawloraGeneratedGroups {
 export interface OperationParamsMap {
   "fortnite-ecosystem-metric": FortniteEcosystemMetricParams;
   "fortnite-ecosystem-metrics": FortniteEcosystemMetricsParams;
+  "fortnite-emergency-notices": FortniteEmergencyNoticesParams;
   "fortnite-enums": FortniteEnumsParams;
+  "fortnite-game-content": FortniteGameContentParams;
+  "fortnite-game-content-keys": FortniteGameContentKeysParams;
   "fortnite-genre-rankings": FortniteGenreRankingsParams;
   "fortnite-genres": FortniteGenresParams;
   "fortnite-island": FortniteIslandParams;
@@ -120,12 +207,19 @@ export interface OperationParamsMap {
   "fortnite-island-metrics": FortniteIslandMetricsParams;
   "fortnite-island-rankings": FortniteIslandRankingsParams;
   "fortnite-islands": FortniteIslandsParams;
+  "fortnite-news": FortniteNewsParams;
+  "fortnite-playlist-info": FortnitePlaylistInfoParams;
+  "fortnite-shop-sections": FortniteShopSectionsParams;
+  "fortnite-tournament-info": FortniteTournamentInfoParams;
 }
 
 export interface OperationResponseMap {
   "fortnite-ecosystem-metric": FortniteEcosystemMetricResponse;
   "fortnite-ecosystem-metrics": FortniteEcosystemMetricsResponse;
+  "fortnite-emergency-notices": FortniteEmergencyNoticesResponse;
   "fortnite-enums": FortniteEnumsResponse;
+  "fortnite-game-content": FortniteGameContentResponse;
+  "fortnite-game-content-keys": FortniteGameContentKeysResponse;
   "fortnite-genre-rankings": FortniteGenreRankingsResponse;
   "fortnite-genres": FortniteGenresResponse;
   "fortnite-island": FortniteIslandResponse;
@@ -133,12 +227,19 @@ export interface OperationResponseMap {
   "fortnite-island-metrics": FortniteIslandMetricsResponse;
   "fortnite-island-rankings": FortniteIslandRankingsResponse;
   "fortnite-islands": FortniteIslandsResponse;
+  "fortnite-news": FortniteNewsResponse;
+  "fortnite-playlist-info": FortnitePlaylistInfoResponse;
+  "fortnite-shop-sections": FortniteShopSectionsResponse;
+  "fortnite-tournament-info": FortniteTournamentInfoResponse;
 }
 
 export interface OperationRequiredParamsMap {
   "fortnite-ecosystem-metric": true;
   "fortnite-ecosystem-metrics": true;
+  "fortnite-emergency-notices": false;
   "fortnite-enums": false;
+  "fortnite-game-content": true;
+  "fortnite-game-content-keys": false;
   "fortnite-genre-rankings": true;
   "fortnite-genres": false;
   "fortnite-island": true;
@@ -146,6 +247,10 @@ export interface OperationRequiredParamsMap {
   "fortnite-island-metrics": true;
   "fortnite-island-rankings": true;
   "fortnite-islands": false;
+  "fortnite-news": false;
+  "fortnite-playlist-info": false;
+  "fortnite-shop-sections": false;
+  "fortnite-tournament-info": false;
 }
 
 export type OperationId = keyof OperationParamsMap;
@@ -158,19 +263,29 @@ export type OperationRequestArgs<I extends OperationId> =
 export type OperationIdLiteral =
   | "fortnite-ecosystem-metric"
   | "fortnite-ecosystem-metrics"
+  | "fortnite-emergency-notices"
   | "fortnite-enums"
+  | "fortnite-game-content"
+  | "fortnite-game-content-keys"
   | "fortnite-genre-rankings"
   | "fortnite-genres"
   | "fortnite-island"
   | "fortnite-island-metric"
   | "fortnite-island-metrics"
   | "fortnite-island-rankings"
-  | "fortnite-islands";
+  | "fortnite-islands"
+  | "fortnite-news"
+  | "fortnite-playlist-info"
+  | "fortnite-shop-sections"
+  | "fortnite-tournament-info";
 
 export declare const OperationIds: Readonly<{
   FortniteEcosystemMetric: "fortnite-ecosystem-metric";
   FortniteEcosystemMetrics: "fortnite-ecosystem-metrics";
+  FortniteEmergencyNotices: "fortnite-emergency-notices";
   FortniteEnums: "fortnite-enums";
+  FortniteGameContent: "fortnite-game-content";
+  FortniteGameContentKeys: "fortnite-game-content-keys";
   FortniteGenreRankings: "fortnite-genre-rankings";
   FortniteGenres: "fortnite-genres";
   FortniteIsland: "fortnite-island";
@@ -178,4 +293,8 @@ export declare const OperationIds: Readonly<{
   FortniteIslandMetrics: "fortnite-island-metrics";
   FortniteIslandRankings: "fortnite-island-rankings";
   FortniteIslands: "fortnite-islands";
+  FortniteNews: "fortnite-news";
+  FortnitePlaylistInfo: "fortnite-playlist-info";
+  FortniteShopSections: "fortnite-shop-sections";
+  FortniteTournamentInfo: "fortnite-tournament-info";
 }>;

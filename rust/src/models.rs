@@ -29,6 +29,18 @@ pub struct ModelFortniteEnumsResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub ecosystem_metrics: Option<Vec<String>>,
+    #[serde(
+        rename = "game_content_langs",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub game_content_langs: Option<Vec<String>>,
+    #[serde(
+        rename = "game_news_sections",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub game_news_sections: Option<Vec<String>>,
     #[serde(rename = "intervals", default, skip_serializing_if = "Option::is_none")]
     pub intervals: Option<Vec<String>>,
     #[serde(
@@ -43,6 +55,122 @@ pub struct ModelFortniteEnumsResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub island_metrics: Option<Vec<String>>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelFortniteGameContentKey {
+    #[serde(
+        rename = "active_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active_date: Option<String>,
+    #[serde(rename = "fields", default, skip_serializing_if = "Option::is_none")]
+    pub fields: Option<Vec<String>>,
+    #[serde(rename = "key", default, skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(
+        rename = "last_modified",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_modified: Option<String>,
+    #[serde(rename = "locale", default, skip_serializing_if = "Option::is_none")]
+    pub locale: Option<String>,
+    #[serde(
+        rename = "template_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub template_name: Option<String>,
+    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
+    pub type_: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelFortniteGameContentKeysResponse {
+    #[serde(
+        rename = "active_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active_date: Option<String>,
+    #[serde(rename = "keys", default, skip_serializing_if = "Option::is_none")]
+    pub keys: Option<Vec<ModelFortniteGameContentKey>>,
+    #[serde(rename = "lang", default, skip_serializing_if = "Option::is_none")]
+    pub lang: Option<String>,
+    #[serde(rename = "langs", default, skip_serializing_if = "Option::is_none")]
+    pub langs: Option<Vec<ModelFortniteGameContentLang>>,
+    #[serde(
+        rename = "last_modified",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_modified: Option<String>,
+    #[serde(rename = "locale", default, skip_serializing_if = "Option::is_none")]
+    pub locale: Option<String>,
+    #[serde(
+        rename = "news_sections",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub news_sections: Option<Vec<String>>,
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_url: Option<String>,
+    #[serde(
+        rename = "template_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub template_name: Option<String>,
+    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelFortniteGameContentLang {
+    #[serde(rename = "lang", default, skip_serializing_if = "Option::is_none")]
+    pub lang: Option<String>,
+    #[serde(rename = "locale", default, skip_serializing_if = "Option::is_none")]
+    pub locale: Option<String>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelFortniteGameContentResponse {
+    #[serde(rename = "data", default, skip_serializing_if = "Option::is_none")]
+    pub data: Option<serde_json::Value>,
+    #[serde(rename = "key", default, skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "lang", default, skip_serializing_if = "Option::is_none")]
+    pub lang: Option<String>,
+    #[serde(rename = "locale", default, skip_serializing_if = "Option::is_none")]
+    pub locale: Option<String>,
+    #[serde(
+        rename = "page_last_modified",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub page_last_modified: Option<String>,
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }

@@ -2,11 +2,11 @@
   "api_path_prefix": "/fortnite/",
   "async_class_name": "AsyncFortniteClient",
   "class_name": "FortniteClient",
-  "contract_revision": "sha256:1c6f1621c65970474912953ca435726229f924e3037dbcbbe728bfb688c82d7f",
+  "contract_revision": "sha256:ddbeb65ba6ab0ea76b3f829bf8a5e3649f6ac5c00c2227dccf92b7ce032c48bd",
   "display_name": "Fortnite",
   "general_sdk_version": "1.50.0-sdk.1",
   "golang_module_name": "github.com/Crawlora-org/crawlora-fortnite",
-  "golang_version": "0.1.0",
+  "golang_version": "0.2.0",
   "group_name": "fortnite",
   "java_description": "Java client for Crawlora's hosted Fortnite API, with public island discovery, genres, rankings, and engagement metrics. Requires a Crawlora API key.",
   "maven_artifact_id": "crawlora-fortnite",
@@ -17,10 +17,28 @@
   "php_repository": "https://github.com/Crawlora-org/crawlora-fortnite",
   "platform": "fortnite",
   "python_name": "crawlora-fortnite",
+  "releases": [
+    {
+      "changes": [
+        "Added operations: fortnite-emergency-notices, fortnite-game-content, fortnite-game-content-keys, fortnite-news, fortnite-playlist-info, fortnite-shop-sections, fortnite-tournament-info.",
+        "Updated operation contracts: fortnite-enums."
+      ],
+      "date": "2026-11-27",
+      "version": "0.2.0"
+    },
+    {
+      "changes": [
+        "Initial Fortnite platform clients for Crawlora's hosted API across JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust.",
+        "Includes typed endpoint methods generated from contract revision `sha256:1c6f1621c65970474912953ca435726229f924e3037dbcbbe728bfb688c82d7f`."
+      ],
+      "date": "2026-10-07",
+      "version": "0.1.0"
+    }
+  ],
   "repository": "https://github.com/Crawlora-org/crawlora-fortnite",
   "ruby_gem_name": "crawlora-fortnite",
   "rust_crate_name": "crawlora-fortnite",
   "rust_module_name": "crawlora_fortnite",
-  "source_contract_sha256": "5e1c92b8b286bf7b9e57ebf5ffd4eb2fb0f6bb7b841166163f14922129cae144",
-  "version": "0.1.0"
+  "source_contract_sha256": "1d6af70a0415e56053fae7b6726ac9e4bba15bda75f47fcefdf0c00ba72a1ec3",
+  "version": "0.2.0"
 }

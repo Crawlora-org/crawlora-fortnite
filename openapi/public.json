@@ -31,6 +31,18 @@
           },
           "type": "array"
         },
+        "game_content_langs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "game_news_sections": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "intervals": {
           "items": {
             "type": "string"
@@ -48,6 +60,114 @@
             "type": "string"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "fortnite.GameContentKey": {
+      "properties": {
+        "active_date": {
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "key": {
+          "type": "string"
+        },
+        "last_modified": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "template_name": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fortnite.GameContentKeysResponse": {
+      "properties": {
+        "active_date": {
+          "type": "string"
+        },
+        "keys": {
+          "items": {
+            "$ref": "#/definitions/fortnite.GameContentKey"
+          },
+          "type": "array"
+        },
+        "lang": {
+          "type": "string"
+        },
+        "langs": {
+          "items": {
+            "$ref": "#/definitions/fortnite.GameContentLang"
+          },
+          "type": "array"
+        },
+        "last_modified": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "news_sections": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "template_name": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fortnite.GameContentLang": {
+      "properties": {
+        "lang": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fortnite.GameContentResponse": {
+      "properties": {
+        "data": {},
+        "key": {
+          "type": "string"
+        },
+        "lang": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "page_last_modified": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -273,12 +393,105 @@
         ]
       }
     },
+    "/fortnite/emergency-notices": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the `emergencynoticev2` section of Epic's official fortnite-game content page as published: the in-game service notices (downtime and outage messages) with `title`, `body`, `hidden` and the affected `playlists`, in `emergencynotices.emergencynotices`. An empty list means no notice is active.",
+        "operationId": "fortnite-emergency-notices",
+        "parameters": [
+          {
+            "description": "CMS language; omit for the source default (en-US)",
+            "enum": [
+              "en",
+              "ar",
+              "de",
+              "es",
+              "es-419",
+              "fr",
+              "id",
+              "it",
+              "ja",
+              "ko",
+              "pl",
+              "pt-BR",
+              "ru",
+              "th",
+              "tr",
+              "vi",
+              "zh-CN",
+              "zh-Hant"
+            ],
+            "in": "query",
+            "name": "lang",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/fortnite.GameContentResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Fortnite emergency service notices",
+        "tags": [
+          "fortnite"
+        ]
+      }
+    },
     "/fortnite/enums": {
       "get": {
         "consumes": [
           "application/json"
         ],
-        "description": "Returns the complete interval and metric value sets declared by Epic's current OpenAPI schema. Use fortnite_genres for the dynamic genre catalog.",
+        "description": "Returns the complete interval and metric value sets declared by Epic's current OpenAPI schema, plus the closed `lang` set and news `section` set accepted by the game-content routes. Use fortnite_genres for the dynamic genre catalog and fortnite/game-content-keys for the live game-content key list.",
         "operationId": "fortnite-enums",
         "produces": [
           "application/json"
@@ -309,6 +522,194 @@
           }
         ],
         "summary": "List Fortnite metric enums",
+        "tags": [
+          "fortnite"
+        ]
+      }
+    },
+    "/fortnite/game-content": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns any named top-level key of Epic's official fortnite-game content page exactly as published, for example `leaderboardinformation`, `scoringrulesinformation`, `seasoninformation`, `comics`, `eventscreens`, `radioStations` or `subscription`, and the page metadata keys (`_title`, `_locale`, `lastModified`, `_suggestedPrefetch`, ...). Keys are case-sensitive; use fortnite/game-content-keys for the keys a language currently has. A key that is absent for the language is a 404.",
+        "operationId": "fortnite-game-content",
+        "parameters": [
+          {
+            "description": "Exact top-level key from fortnite/game-content-keys",
+            "in": "query",
+            "name": "key",
+            "required": true,
+            "type": "string",
+            "x-example": "leaderboardinformation"
+          },
+          {
+            "description": "CMS language; omit for the source default (en-US)",
+            "enum": [
+              "en",
+              "ar",
+              "de",
+              "es",
+              "es-419",
+              "fr",
+              "id",
+              "it",
+              "ja",
+              "ko",
+              "pl",
+              "pt-BR",
+              "ru",
+              "th",
+              "tr",
+              "vi",
+              "zh-CN",
+              "zh-Hant"
+            ],
+            "in": "query",
+            "name": "lang",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/fortnite.GameContentResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get any Fortnite game-content section",
+        "tags": [
+          "fortnite"
+        ]
+      }
+    },
+    "/fortnite/game-content-keys": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Discovery for fortnite/game-content: lists every top-level key of Epic's official fortnite-game content page for one language, in upstream order, with its JSON type and, for sections, the CMS title, template, locale, active and last-modified dates and field names. The key set differs by language (46 keys for en-US, 13 for id, th and vi on 2026-11-24). Also returns the closed `lang` set with the page locale each serves, and the news `section` set.",
+        "operationId": "fortnite-game-content-keys",
+        "parameters": [
+          {
+            "description": "CMS language; omit for the source default (en-US)",
+            "enum": [
+              "en",
+              "ar",
+              "de",
+              "es",
+              "es-419",
+              "fr",
+              "id",
+              "it",
+              "ja",
+              "ko",
+              "pl",
+              "pt-BR",
+              "ru",
+              "th",
+              "tr",
+              "vi",
+              "zh-CN",
+              "zh-Hant"
+            ],
+            "in": "query",
+            "name": "lang",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/fortnite.GameContentKeysResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Fortnite game-content keys",
         "tags": [
           "fortnite"
         ]
@@ -897,6 +1298,391 @@
           }
         ],
         "summary": "Discover Fortnite islands",
+        "tags": [
+          "fortnite"
+        ]
+      }
+    },
+    "/fortnite/news": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one news section of Epic's official fortnite-game content page, the document the Fortnite client reads for its lobby message of the day tiles. `section` selects `battleroyalenewsv2` (default), `battleroyalenews`, `creativenewsv2`, `creativenews` or `savetheworldnews`; the section is returned as published, including its `news` object (`motds`, `messages`, `platform_motds` where present) and CMS metadata. Some languages publish no news sections (zh-CN, zh-Hant, id, th, vi on 2026-11-24); that is a 404.",
+        "operationId": "fortnite-news",
+        "parameters": [
+          {
+            "description": "CMS language; omit for the source default (en-US)",
+            "enum": [
+              "en",
+              "ar",
+              "de",
+              "es",
+              "es-419",
+              "fr",
+              "id",
+              "it",
+              "ja",
+              "ko",
+              "pl",
+              "pt-BR",
+              "ru",
+              "th",
+              "tr",
+              "vi",
+              "zh-CN",
+              "zh-Hant"
+            ],
+            "in": "query",
+            "name": "lang",
+            "type": "string"
+          },
+          {
+            "description": "News section; default battleroyalenewsv2",
+            "enum": [
+              "battleroyalenewsv2",
+              "battleroyalenews",
+              "creativenewsv2",
+              "creativenews",
+              "savetheworldnews"
+            ],
+            "in": "query",
+            "name": "section",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/fortnite.GameContentResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Fortnite in-game news",
+        "tags": [
+          "fortnite"
+        ]
+      }
+    },
+    "/fortnite/playlist-info": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the `playlistinformation` section of Epic's official fortnite-game content page as published: every game mode playlist's `playlist_name`, `display_name`, `description`, image and hidden flag in `playlist_info.playlists`, plus the matchmaking header settings. id, th and vi publish no playlist section (404).",
+        "operationId": "fortnite-playlist-info",
+        "parameters": [
+          {
+            "description": "CMS language; omit for the source default (en-US)",
+            "enum": [
+              "en",
+              "ar",
+              "de",
+              "es",
+              "es-419",
+              "fr",
+              "id",
+              "it",
+              "ja",
+              "ko",
+              "pl",
+              "pt-BR",
+              "ru",
+              "th",
+              "tr",
+              "vi",
+              "zh-CN",
+              "zh-Hant"
+            ],
+            "in": "query",
+            "name": "lang",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/fortnite.GameContentResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Fortnite playlist information",
+        "tags": [
+          "fortnite"
+        ]
+      }
+    },
+    "/fortnite/shop-sections": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the `shopSections` section of Epic's official fortnite-game content page as published: the item shop's section list (`sectionId`, `sectionDisplayName`, `landingPriority`, background, timer and visibility flags) in `sectionList.sections`. It is the shop layout, not the current item offers or prices. id, th and vi publish no shop section (404).",
+        "operationId": "fortnite-shop-sections",
+        "parameters": [
+          {
+            "description": "CMS language; omit for the source default (en-US)",
+            "enum": [
+              "en",
+              "ar",
+              "de",
+              "es",
+              "es-419",
+              "fr",
+              "id",
+              "it",
+              "ja",
+              "ko",
+              "pl",
+              "pt-BR",
+              "ru",
+              "th",
+              "tr",
+              "vi",
+              "zh-CN",
+              "zh-Hant"
+            ],
+            "in": "query",
+            "name": "lang",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/fortnite.GameContentResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Fortnite item shop section layout",
+        "tags": [
+          "fortnite"
+        ]
+      }
+    },
+    "/fortnite/tournament-info": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the `tournamentinformation` section of Epic's official fortnite-game content page as published: every competitive event's display record (`tournament_display_id`, titles, long-format title, description, poster and background images, colors) in `tournament_info.tournaments`. This is the client's display catalog for events, not schedules or leaderboards, which need an Epic account token.",
+        "operationId": "fortnite-tournament-info",
+        "parameters": [
+          {
+            "description": "CMS language; omit for the source default (en-US)",
+            "enum": [
+              "en",
+              "ar",
+              "de",
+              "es",
+              "es-419",
+              "fr",
+              "id",
+              "it",
+              "ja",
+              "ko",
+              "pl",
+              "pt-BR",
+              "ru",
+              "th",
+              "tr",
+              "vi",
+              "zh-CN",
+              "zh-Hant"
+            ],
+            "in": "query",
+            "name": "lang",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/fortnite.GameContentResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Fortnite tournament display information",
         "tags": [
           "fortnite"
         ]

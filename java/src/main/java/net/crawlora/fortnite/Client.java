@@ -22,18 +22,25 @@ import java.util.TreeSet;
 /** Client for the Fortnite endpoints hosted by Crawlora. */
 public final class Client implements AutoCloseable {
     public static final String DEFAULT_BASE_URL = "https://api.crawlora.net/api/v1";
-    public static final int OPERATION_COUNT = 10;
+    public static final int OPERATION_COUNT = 17;
     public static final List<String> OPERATION_IDS = List.of(
             "fortnite-ecosystem-metric",
             "fortnite-ecosystem-metrics",
+            "fortnite-emergency-notices",
             "fortnite-enums",
+            "fortnite-game-content",
+            "fortnite-game-content-keys",
             "fortnite-genre-rankings",
             "fortnite-genres",
             "fortnite-island",
             "fortnite-island-metric",
             "fortnite-island-metrics",
             "fortnite-island-rankings",
-            "fortnite-islands"
+            "fortnite-islands",
+            "fortnite-news",
+            "fortnite-playlist-info",
+            "fortnite-shop-sections",
+            "fortnite-tournament-info"
     );
 
     private static final Map<String, Operation> OPERATIONS;
@@ -41,7 +48,10 @@ public final class Client implements AutoCloseable {
         Map<String, Operation> operations = new LinkedHashMap<>();
         operations.put("fortnite-ecosystem-metric", new Operation("fortnite-ecosystem-metric", "GET", "/fortnite/ecosystem-metric", Map.ofEntries(Map.entry("interval", new Param("interval", "query", true, "string", List.of("day", "hour", "minute"), "csv")), Map.entry("metric", new Param("metric", "query", true, "string", List.of("in-client-peak-ccu", "in-match-peak-ccu"), "csv")), Map.entry("from", new Param("from", "query", false, "string", List.of(), "csv")), Map.entry("to", new Param("to", "query", false, "string", List.of(), "csv"))), List.of("application/json")));
         operations.put("fortnite-ecosystem-metrics", new Operation("fortnite-ecosystem-metrics", "GET", "/fortnite/ecosystem-metrics", Map.ofEntries(Map.entry("interval", new Param("interval", "query", true, "string", List.of("day", "hour", "minute"), "csv")), Map.entry("metrics", new Param("metrics", "query", false, "array", List.of("inMatchPeakCCU", "inClientPeakCCU"), "csv")), Map.entry("from", new Param("from", "query", false, "string", List.of(), "csv")), Map.entry("to", new Param("to", "query", false, "string", List.of(), "csv"))), List.of("application/json")));
+        operations.put("fortnite-emergency-notices", new Operation("fortnite-emergency-notices", "GET", "/fortnite/emergency-notices", Map.ofEntries(Map.entry("lang", new Param("lang", "query", false, "string", List.of("en", "ar", "de", "es", "es-419", "fr", "id", "it", "ja", "ko", "pl", "pt-BR", "ru", "th", "tr", "vi", "zh-CN", "zh-Hant"), "csv"))), List.of("application/json")));
         operations.put("fortnite-enums", new Operation("fortnite-enums", "GET", "/fortnite/enums", Map.of(), List.of("application/json")));
+        operations.put("fortnite-game-content", new Operation("fortnite-game-content", "GET", "/fortnite/game-content", Map.ofEntries(Map.entry("key", new Param("key", "query", true, "string", List.of(), "csv")), Map.entry("lang", new Param("lang", "query", false, "string", List.of("en", "ar", "de", "es", "es-419", "fr", "id", "it", "ja", "ko", "pl", "pt-BR", "ru", "th", "tr", "vi", "zh-CN", "zh-Hant"), "csv"))), List.of("application/json")));
+        operations.put("fortnite-game-content-keys", new Operation("fortnite-game-content-keys", "GET", "/fortnite/game-content-keys", Map.ofEntries(Map.entry("lang", new Param("lang", "query", false, "string", List.of("en", "ar", "de", "es", "es-419", "fr", "id", "it", "ja", "ko", "pl", "pt-BR", "ru", "th", "tr", "vi", "zh-CN", "zh-Hant"), "csv"))), List.of("application/json")));
         operations.put("fortnite-genre-rankings", new Operation("fortnite-genre-rankings", "GET", "/fortnite/genre-rankings", Map.ofEntries(Map.entry("slug", new Param("slug", "query", true, "string", List.of(), "csv")), Map.entry("at", new Param("at", "query", false, "string", List.of(), "csv")), Map.entry("after", new Param("after", "query", false, "string", List.of(), "csv")), Map.entry("before", new Param("before", "query", false, "string", List.of(), "csv")), Map.entry("size", new Param("size", "query", false, "integer", List.of(), "csv"))), List.of("application/json")));
         operations.put("fortnite-genres", new Operation("fortnite-genres", "GET", "/fortnite/genres", Map.of(), List.of("application/json")));
         operations.put("fortnite-island", new Operation("fortnite-island", "GET", "/fortnite/island", Map.ofEntries(Map.entry("code", new Param("code", "query", true, "string", List.of(), "csv"))), List.of("application/json")));
@@ -49,6 +59,10 @@ public final class Client implements AutoCloseable {
         operations.put("fortnite-island-metrics", new Operation("fortnite-island-metrics", "GET", "/fortnite/island-metrics", Map.ofEntries(Map.entry("code", new Param("code", "query", true, "string", List.of(), "csv")), Map.entry("interval", new Param("interval", "query", false, "string", List.of("day", "hour", "minute"), "csv")), Map.entry("metrics", new Param("metrics", "query", false, "array", List.of("averageMinutesPerPlayer", "peakCCU", "favorites", "minutesPlayed", "recommendations", "plays", "uniquePlayers", "retention"), "csv")), Map.entry("from", new Param("from", "query", false, "string", List.of(), "csv")), Map.entry("to", new Param("to", "query", false, "string", List.of(), "csv"))), List.of("application/json")));
         operations.put("fortnite-island-rankings", new Operation("fortnite-island-rankings", "GET", "/fortnite/island-rankings", Map.ofEntries(Map.entry("code", new Param("code", "query", true, "string", List.of(), "csv")), Map.entry("from", new Param("from", "query", false, "string", List.of(), "csv")), Map.entry("to", new Param("to", "query", false, "string", List.of(), "csv"))), List.of("application/json")));
         operations.put("fortnite-islands", new Operation("fortnite-islands", "GET", "/fortnite/islands", Map.ofEntries(Map.entry("after", new Param("after", "query", false, "string", List.of(), "csv")), Map.entry("before", new Param("before", "query", false, "string", List.of(), "csv")), Map.entry("size", new Param("size", "query", false, "integer", List.of(), "csv"))), List.of("application/json")));
+        operations.put("fortnite-news", new Operation("fortnite-news", "GET", "/fortnite/news", Map.ofEntries(Map.entry("lang", new Param("lang", "query", false, "string", List.of("en", "ar", "de", "es", "es-419", "fr", "id", "it", "ja", "ko", "pl", "pt-BR", "ru", "th", "tr", "vi", "zh-CN", "zh-Hant"), "csv")), Map.entry("section", new Param("section", "query", false, "string", List.of("battleroyalenewsv2", "battleroyalenews", "creativenewsv2", "creativenews", "savetheworldnews"), "csv"))), List.of("application/json")));
+        operations.put("fortnite-playlist-info", new Operation("fortnite-playlist-info", "GET", "/fortnite/playlist-info", Map.ofEntries(Map.entry("lang", new Param("lang", "query", false, "string", List.of("en", "ar", "de", "es", "es-419", "fr", "id", "it", "ja", "ko", "pl", "pt-BR", "ru", "th", "tr", "vi", "zh-CN", "zh-Hant"), "csv"))), List.of("application/json")));
+        operations.put("fortnite-shop-sections", new Operation("fortnite-shop-sections", "GET", "/fortnite/shop-sections", Map.ofEntries(Map.entry("lang", new Param("lang", "query", false, "string", List.of("en", "ar", "de", "es", "es-419", "fr", "id", "it", "ja", "ko", "pl", "pt-BR", "ru", "th", "tr", "vi", "zh-CN", "zh-Hant"), "csv"))), List.of("application/json")));
+        operations.put("fortnite-tournament-info", new Operation("fortnite-tournament-info", "GET", "/fortnite/tournament-info", Map.ofEntries(Map.entry("lang", new Param("lang", "query", false, "string", List.of("en", "ar", "de", "es", "es-419", "fr", "id", "it", "ja", "ko", "pl", "pt-BR", "ru", "th", "tr", "vi", "zh-CN", "zh-Hant"), "csv"))), List.of("application/json")));
         OPERATIONS = Collections.unmodifiableMap(operations);
     }
 
@@ -157,7 +171,10 @@ public final class Client implements AutoCloseable {
 
     public Object ecosystemMetric(Map<String, ?> params) { return request("fortnite-ecosystem-metric", params); }
     public Object ecosystemMetrics(Map<String, ?> params) { return request("fortnite-ecosystem-metrics", params); }
+    public Object emergencyNotices(Map<String, ?> params) { return request("fortnite-emergency-notices", params); }
     public Object enums(Map<String, ?> params) { return request("fortnite-enums", params); }
+    public Object gameContent(Map<String, ?> params) { return request("fortnite-game-content", params); }
+    public Object gameContentKeys(Map<String, ?> params) { return request("fortnite-game-content-keys", params); }
     public Object genreRankings(Map<String, ?> params) { return request("fortnite-genre-rankings", params); }
     public Object genres(Map<String, ?> params) { return request("fortnite-genres", params); }
     public Object island(Map<String, ?> params) { return request("fortnite-island", params); }
@@ -165,6 +182,10 @@ public final class Client implements AutoCloseable {
     public Object islandMetrics(Map<String, ?> params) { return request("fortnite-island-metrics", params); }
     public Object islandRankings(Map<String, ?> params) { return request("fortnite-island-rankings", params); }
     public Object islands(Map<String, ?> params) { return request("fortnite-islands", params); }
+    public Object news(Map<String, ?> params) { return request("fortnite-news", params); }
+    public Object playlistInfo(Map<String, ?> params) { return request("fortnite-playlist-info", params); }
+    public Object shopSections(Map<String, ?> params) { return request("fortnite-shop-sections", params); }
+    public Object tournamentInfo(Map<String, ?> params) { return request("fortnite-tournament-info", params); }
 
     private static String acceptHeader(Operation operation) {
         return operation.produces().isEmpty() ? "application/json" : String.join(", ", operation.produces());

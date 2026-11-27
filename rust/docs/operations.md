@@ -2,13 +2,16 @@
 
 Generated from `openapi/public.json`. Deprecated, admin, and internal operations are excluded from this SDK contract.
 
-Total operations: `10`
+Total operations: `17`
 
 | Group | SDK method | Operation ID | HTTP | Params | Auth | Response | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | fortnite | `fortnite.ecosystem_metric` | `fortnite-ecosystem-metric` | `GET /fortnite/ecosystem-metric` | `interval` (query String enum{day, hour, minute} required)<br>`metric` (query String enum{in-client-peak-ccu, in-match-peak-ccu} required)<br>`from` (query String)<br>`to` (query String) | `ApiKeyAuth` | `FortniteEcosystemMetricResponse` |  |
 | fortnite | `fortnite.ecosystem_metrics` | `fortnite-ecosystem-metrics` | `GET /fortnite/ecosystem-metrics` | `interval` (query String enum{day, hour, minute} required)<br>`metrics` (query Vec<String> enum{inMatchPeakCCU, inClientPeakCCU})<br>`from` (query String)<br>`to` (query String) | `ApiKeyAuth` | `FortniteEcosystemMetricsResponse` |  |
+| fortnite | `fortnite.emergency_notices` | `fortnite-emergency-notices` | `GET /fortnite/emergency-notices` | `lang` (query String enum{en, ar, de, es, es-419, fr, id, it, ja, ko, pl, pt-BR, ru, th, tr, vi, zh-CN, zh-Hant}) | `ApiKeyAuth` | `FortniteEmergencyNoticesResponse` |  |
 | fortnite | `fortnite.enums` | `fortnite-enums` | `GET /fortnite/enums` | none | `ApiKeyAuth` | `FortniteEnumsResponse` |  |
+| fortnite | `fortnite.game_content` | `fortnite-game-content` | `GET /fortnite/game-content` | `key` (query String required)<br>`lang` (query String enum{en, ar, de, es, es-419, fr, id, it, ja, ko, pl, pt-BR, ru, th, tr, vi, zh-CN, zh-Hant}) | `ApiKeyAuth` | `FortniteGameContentResponse` |  |
+| fortnite | `fortnite.game_content_keys` | `fortnite-game-content-keys` | `GET /fortnite/game-content-keys` | `lang` (query String enum{en, ar, de, es, es-419, fr, id, it, ja, ko, pl, pt-BR, ru, th, tr, vi, zh-CN, zh-Hant}) | `ApiKeyAuth` | `FortniteGameContentKeysResponse` |  |
 | fortnite | `fortnite.genre_rankings` | `fortnite-genre-rankings` | `GET /fortnite/genre-rankings` | `slug` (query String required)<br>`at` (query String)<br>`after` (query String)<br>`before` (query String)<br>`size` (query i64) | `ApiKeyAuth` | `FortniteGenreRankingsResponse` |  |
 | fortnite | `fortnite.genres` | `fortnite-genres` | `GET /fortnite/genres` | none | `ApiKeyAuth` | `FortniteGenresResponse` |  |
 | fortnite | `fortnite.island` | `fortnite-island` | `GET /fortnite/island` | `code` (query String required) | `ApiKeyAuth` | `FortniteIslandResponse` |  |
@@ -16,3 +19,7 @@ Total operations: `10`
 | fortnite | `fortnite.island_metrics` | `fortnite-island-metrics` | `GET /fortnite/island-metrics` | `code` (query String required)<br>`interval` (query String enum{day, hour, minute})<br>`metrics` (query Vec<String> enum{averageMinutesPerPlayer, peakCCU, favorites, minutesPlayed, recommendations, plays, uniquePlayers, retention})<br>`from` (query String)<br>`to` (query String) | `ApiKeyAuth` | `FortniteIslandMetricsResponse` |  |
 | fortnite | `fortnite.island_rankings` | `fortnite-island-rankings` | `GET /fortnite/island-rankings` | `code` (query String required)<br>`from` (query String)<br>`to` (query String) | `ApiKeyAuth` | `FortniteIslandRankingsResponse` |  |
 | fortnite | `fortnite.islands` | `fortnite-islands` | `GET /fortnite/islands` | `after` (query String)<br>`before` (query String)<br>`size` (query i64) | `ApiKeyAuth` | `FortniteIslandsResponse` |  |
+| fortnite | `fortnite.news` | `fortnite-news` | `GET /fortnite/news` | `lang` (query String enum{en, ar, de, es, es-419, fr, id, it, ja, ko, pl, pt-BR, ru, th, tr, vi, zh-CN, zh-Hant})<br>`section` (query String enum{battleroyalenewsv2, battleroyalenews, creativenewsv2, creativenews, savetheworldnews}) | `ApiKeyAuth` | `FortniteNewsResponse` |  |
+| fortnite | `fortnite.playlist_info` | `fortnite-playlist-info` | `GET /fortnite/playlist-info` | `lang` (query String enum{en, ar, de, es, es-419, fr, id, it, ja, ko, pl, pt-BR, ru, th, tr, vi, zh-CN, zh-Hant}) | `ApiKeyAuth` | `FortnitePlaylistInfoResponse` |  |
+| fortnite | `fortnite.shop_sections` | `fortnite-shop-sections` | `GET /fortnite/shop-sections` | `lang` (query String enum{en, ar, de, es, es-419, fr, id, it, ja, ko, pl, pt-BR, ru, th, tr, vi, zh-CN, zh-Hant}) | `ApiKeyAuth` | `FortniteShopSectionsResponse` |  |
+| fortnite | `fortnite.tournament_info` | `fortnite-tournament-info` | `GET /fortnite/tournament-info` | `lang` (query String enum{en, ar, de, es, es-419, fr, id, it, ja, ko, pl, pt-BR, ru, th, tr, vi, zh-CN, zh-Hant}) | `ApiKeyAuth` | `FortniteTournamentInfoResponse` |  |

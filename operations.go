@@ -31,7 +31,10 @@ type operationDefinition struct {
 var operations = map[string]operationDefinition{
 	"fortnite-ecosystem-metric":  operationDefinition{Method: "GET", Path: "/fortnite/ecosystem-metric", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "interval", In: "query", Type: "string", Required: true, Enum: []string{"day", "hour", "minute"}}, parameterDefinition{Name: "metric", In: "query", Type: "string", Required: true, Enum: []string{"in-client-peak-ccu", "in-match-peak-ccu"}}, parameterDefinition{Name: "from", In: "query", Type: "string"}, parameterDefinition{Name: "to", In: "query", Type: "string"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"fortnite-ecosystem-metrics": operationDefinition{Method: "GET", Path: "/fortnite/ecosystem-metrics", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "interval", In: "query", Type: "string", Required: true, Enum: []string{"day", "hour", "minute"}}, parameterDefinition{Name: "metrics", In: "query", Type: "array", CollectionFormat: "csv", Enum: []string{"inMatchPeakCCU", "inClientPeakCCU"}}, parameterDefinition{Name: "from", In: "query", Type: "string"}, parameterDefinition{Name: "to", In: "query", Type: "string"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"fortnite-emergency-notices": operationDefinition{Method: "GET", Path: "/fortnite/emergency-notices", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "lang", In: "query", Type: "string", Enum: []string{"en", "ar", "de", "es", "es-419", "fr", "id", "it", "ja", "ko", "pl", "pt-BR", "ru", "th", "tr", "vi", "zh-CN", "zh-Hant"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"fortnite-enums":             operationDefinition{Method: "GET", Path: "/fortnite/enums", PathParams: nil, QueryParams: nil, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"fortnite-game-content":      operationDefinition{Method: "GET", Path: "/fortnite/game-content", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "key", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "lang", In: "query", Type: "string", Enum: []string{"en", "ar", "de", "es", "es-419", "fr", "id", "it", "ja", "ko", "pl", "pt-BR", "ru", "th", "tr", "vi", "zh-CN", "zh-Hant"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"fortnite-game-content-keys": operationDefinition{Method: "GET", Path: "/fortnite/game-content-keys", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "lang", In: "query", Type: "string", Enum: []string{"en", "ar", "de", "es", "es-419", "fr", "id", "it", "ja", "ko", "pl", "pt-BR", "ru", "th", "tr", "vi", "zh-CN", "zh-Hant"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"fortnite-genre-rankings":    operationDefinition{Method: "GET", Path: "/fortnite/genre-rankings", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "slug", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "at", In: "query", Type: "string"}, parameterDefinition{Name: "after", In: "query", Type: "string"}, parameterDefinition{Name: "before", In: "query", Type: "string"}, parameterDefinition{Name: "size", In: "query", Type: "integer"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"fortnite-genres":            operationDefinition{Method: "GET", Path: "/fortnite/genres", PathParams: nil, QueryParams: nil, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"fortnite-island":            operationDefinition{Method: "GET", Path: "/fortnite/island", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "code", In: "query", Type: "string", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
@@ -39,10 +42,14 @@ var operations = map[string]operationDefinition{
 	"fortnite-island-metrics":    operationDefinition{Method: "GET", Path: "/fortnite/island-metrics", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "code", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "interval", In: "query", Type: "string", Enum: []string{"day", "hour", "minute"}}, parameterDefinition{Name: "metrics", In: "query", Type: "array", CollectionFormat: "csv", Enum: []string{"averageMinutesPerPlayer", "peakCCU", "favorites", "minutesPlayed", "recommendations", "plays", "uniquePlayers", "retention"}}, parameterDefinition{Name: "from", In: "query", Type: "string"}, parameterDefinition{Name: "to", In: "query", Type: "string"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"fortnite-island-rankings":   operationDefinition{Method: "GET", Path: "/fortnite/island-rankings", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "code", In: "query", Type: "string", Required: true}, parameterDefinition{Name: "from", In: "query", Type: "string"}, parameterDefinition{Name: "to", In: "query", Type: "string"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"fortnite-islands":           operationDefinition{Method: "GET", Path: "/fortnite/islands", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "after", In: "query", Type: "string"}, parameterDefinition{Name: "before", In: "query", Type: "string"}, parameterDefinition{Name: "size", In: "query", Type: "integer"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"fortnite-news":              operationDefinition{Method: "GET", Path: "/fortnite/news", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "lang", In: "query", Type: "string", Enum: []string{"en", "ar", "de", "es", "es-419", "fr", "id", "it", "ja", "ko", "pl", "pt-BR", "ru", "th", "tr", "vi", "zh-CN", "zh-Hant"}}, parameterDefinition{Name: "section", In: "query", Type: "string", Enum: []string{"battleroyalenewsv2", "battleroyalenews", "creativenewsv2", "creativenews", "savetheworldnews"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"fortnite-playlist-info":     operationDefinition{Method: "GET", Path: "/fortnite/playlist-info", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "lang", In: "query", Type: "string", Enum: []string{"en", "ar", "de", "es", "es-419", "fr", "id", "it", "ja", "ko", "pl", "pt-BR", "ru", "th", "tr", "vi", "zh-CN", "zh-Hant"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"fortnite-shop-sections":     operationDefinition{Method: "GET", Path: "/fortnite/shop-sections", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "lang", In: "query", Type: "string", Enum: []string{"en", "ar", "de", "es", "es-419", "fr", "id", "it", "ja", "ko", "pl", "pt-BR", "ru", "th", "tr", "vi", "zh-CN", "zh-Hant"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"fortnite-tournament-info":   operationDefinition{Method: "GET", Path: "/fortnite/tournament-info", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "lang", In: "query", Type: "string", Enum: []string{"en", "ar", "de", "es", "es-419", "fr", "id", "it", "ja", "ko", "pl", "pt-BR", "ru", "th", "tr", "vi", "zh-CN", "zh-Hant"}}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 }
 
 // OperationCount reports how many selected-platform operations this module exposes.
-const OperationCount = 10
+const OperationCount = 17
 
 // OperationIDs returns the selected operation IDs in stable sorted order.
 func OperationIDs() []string {
@@ -64,9 +71,24 @@ func (c *Client) EcosystemMetrics(ctx context.Context, params Params) (any, erro
 	return c.Call(ctx, "fortnite-ecosystem-metrics", params)
 }
 
+// EmergencyNotices calls the fortnite-emergency-notices operation.
+func (c *Client) EmergencyNotices(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "fortnite-emergency-notices", params)
+}
+
 // Enums calls the fortnite-enums operation.
 func (c *Client) Enums(ctx context.Context, params Params) (any, error) {
 	return c.Call(ctx, "fortnite-enums", params)
+}
+
+// GameContent calls the fortnite-game-content operation.
+func (c *Client) GameContent(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "fortnite-game-content", params)
+}
+
+// GameContentKeys calls the fortnite-game-content-keys operation.
+func (c *Client) GameContentKeys(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "fortnite-game-content-keys", params)
 }
 
 // GenreRankings calls the fortnite-genre-rankings operation.
@@ -102,4 +124,24 @@ func (c *Client) IslandRankings(ctx context.Context, params Params) (any, error)
 // Islands calls the fortnite-islands operation.
 func (c *Client) Islands(ctx context.Context, params Params) (any, error) {
 	return c.Call(ctx, "fortnite-islands", params)
+}
+
+// News calls the fortnite-news operation.
+func (c *Client) News(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "fortnite-news", params)
+}
+
+// PlaylistInfo calls the fortnite-playlist-info operation.
+func (c *Client) PlaylistInfo(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "fortnite-playlist-info", params)
+}
+
+// ShopSections calls the fortnite-shop-sections operation.
+func (c *Client) ShopSections(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "fortnite-shop-sections", params)
+}
+
+// TournamentInfo calls the fortnite-tournament-info operation.
+func (c *Client) TournamentInfo(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "fortnite-tournament-info", params)
 }

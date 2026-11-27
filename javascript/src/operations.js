@@ -102,6 +102,51 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "fortnite-emergency-notices": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fortnite-emergency-notices",
+    "method": "GET",
+    "path": "/fortnite/emergency-notices",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "es-419",
+          "fr",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "pl",
+          "pt-BR",
+          "ru",
+          "th",
+          "tr",
+          "vi",
+          "zh-CN",
+          "zh-Hant"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "fortnite-enums": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -117,6 +162,102 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "fortnite-game-content": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fortnite-game-content",
+    "method": "GET",
+    "path": "/fortnite/game-content",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "key",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "es-419",
+          "fr",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "pl",
+          "pt-BR",
+          "ru",
+          "th",
+          "tr",
+          "vi",
+          "zh-CN",
+          "zh-Hant"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "fortnite-game-content-keys": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fortnite-game-content-keys",
+    "method": "GET",
+    "path": "/fortnite/game-content-keys",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "es-419",
+          "fr",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "pl",
+          "pt-BR",
+          "ru",
+          "th",
+          "tr",
+          "vi",
+          "zh-CN",
+          "zh-Hant"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -407,6 +548,198 @@ export const operations = {
     "security": [
       "ApiKeyAuth"
     ]
+  },
+  "fortnite-news": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fortnite-news",
+    "method": "GET",
+    "path": "/fortnite/news",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "es-419",
+          "fr",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "pl",
+          "pt-BR",
+          "ru",
+          "th",
+          "tr",
+          "vi",
+          "zh-CN",
+          "zh-Hant"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "battleroyalenewsv2",
+          "battleroyalenews",
+          "creativenewsv2",
+          "creativenews",
+          "savetheworldnews"
+        ],
+        "in": "query",
+        "name": "section",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "fortnite-playlist-info": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fortnite-playlist-info",
+    "method": "GET",
+    "path": "/fortnite/playlist-info",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "es-419",
+          "fr",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "pl",
+          "pt-BR",
+          "ru",
+          "th",
+          "tr",
+          "vi",
+          "zh-CN",
+          "zh-Hant"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "fortnite-shop-sections": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fortnite-shop-sections",
+    "method": "GET",
+    "path": "/fortnite/shop-sections",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "es-419",
+          "fr",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "pl",
+          "pt-BR",
+          "ru",
+          "th",
+          "tr",
+          "vi",
+          "zh-CN",
+          "zh-Hant"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "fortnite-tournament-info": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fortnite-tournament-info",
+    "method": "GET",
+    "path": "/fortnite/tournament-info",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "es-419",
+          "fr",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "pl",
+          "pt-BR",
+          "ru",
+          "th",
+          "tr",
+          "vi",
+          "zh-CN",
+          "zh-Hant"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
   }
 };
 
@@ -414,28 +747,42 @@ export const groups = {
   "fortnite": {
     "ecosystemMetric": "fortnite-ecosystem-metric",
     "ecosystemMetrics": "fortnite-ecosystem-metrics",
+    "emergencyNotices": "fortnite-emergency-notices",
     "enums": "fortnite-enums",
+    "gameContent": "fortnite-game-content",
+    "gameContentKeys": "fortnite-game-content-keys",
     "genreRankings": "fortnite-genre-rankings",
     "genres": "fortnite-genres",
     "island": "fortnite-island",
     "islandMetric": "fortnite-island-metric",
     "islandMetrics": "fortnite-island-metrics",
     "islandRankings": "fortnite-island-rankings",
-    "islands": "fortnite-islands"
+    "islands": "fortnite-islands",
+    "news": "fortnite-news",
+    "playlistInfo": "fortnite-playlist-info",
+    "shopSections": "fortnite-shop-sections",
+    "tournamentInfo": "fortnite-tournament-info"
   }
 };
 
-export const operationCount = 10;
+export const operationCount = 17;
 
 export const OperationIds = Object.freeze({
   "FortniteEcosystemMetric": "fortnite-ecosystem-metric",
   "FortniteEcosystemMetrics": "fortnite-ecosystem-metrics",
+  "FortniteEmergencyNotices": "fortnite-emergency-notices",
   "FortniteEnums": "fortnite-enums",
+  "FortniteGameContent": "fortnite-game-content",
+  "FortniteGameContentKeys": "fortnite-game-content-keys",
   "FortniteGenreRankings": "fortnite-genre-rankings",
   "FortniteGenres": "fortnite-genres",
   "FortniteIsland": "fortnite-island",
   "FortniteIslandMetric": "fortnite-island-metric",
   "FortniteIslandMetrics": "fortnite-island-metrics",
   "FortniteIslandRankings": "fortnite-island-rankings",
-  "FortniteIslands": "fortnite-islands"
+  "FortniteIslands": "fortnite-islands",
+  "FortniteNews": "fortnite-news",
+  "FortnitePlaylistInfo": "fortnite-playlist-info",
+  "FortniteShopSections": "fortnite-shop-sections",
+  "FortniteTournamentInfo": "fortnite-tournament-info"
 });

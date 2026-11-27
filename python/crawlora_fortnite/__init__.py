@@ -6,10 +6,10 @@ from .operations import OPERATION_COUNT, OPERATION_IDS, PLATFORM
 
 Client = FortniteClient
 AsyncClient = AsyncFortniteClient
-__version__ = '0.1.0'
+__version__ = '0.2.0'
 DISPLAY_NAME = 'Fortnite'
 PLATFORM = 'fortnite'
-CONTRACT_REVISION = 'sha256:1c6f1621c65970474912953ca435726229f924e3037dbcbbe728bfb688c82d7f'
+CONTRACT_REVISION = 'sha256:ddbeb65ba6ab0ea76b3f829bf8a5e3649f6ac5c00c2227dccf92b7ce032c48bd'
 
 __all__ = [
     "FortniteClient", "AsyncFortniteClient", "Client", "AsyncClient",

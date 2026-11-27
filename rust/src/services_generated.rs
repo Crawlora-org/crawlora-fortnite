@@ -45,9 +45,29 @@ pub struct FortniteEcosystemMetricsParams {
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct FortniteEmergencyNoticesParams {
+    #[serde(rename = "lang", skip_serializing_if = "Option::is_none")]
+    pub lang: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
 pub struct FortniteEnumsParams {
     #[serde(skip)]
     _empty: Option<()>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct FortniteGameContentParams {
+    #[serde(rename = "key", skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(rename = "lang", skip_serializing_if = "Option::is_none")]
+    pub lang: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct FortniteGameContentKeysParams {
+    #[serde(rename = "lang", skip_serializing_if = "Option::is_none")]
+    pub lang: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, serde::Serialize)]
@@ -124,6 +144,32 @@ pub struct FortniteIslandsParams {
     pub size: Option<i64>,
 }
 
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct FortniteNewsParams {
+    #[serde(rename = "lang", skip_serializing_if = "Option::is_none")]
+    pub lang: Option<String>,
+    #[serde(rename = "section", skip_serializing_if = "Option::is_none")]
+    pub section: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct FortnitePlaylistInfoParams {
+    #[serde(rename = "lang", skip_serializing_if = "Option::is_none")]
+    pub lang: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct FortniteShopSectionsParams {
+    #[serde(rename = "lang", skip_serializing_if = "Option::is_none")]
+    pub lang: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct FortniteTournamentInfoParams {
+    #[serde(rename = "lang", skip_serializing_if = "Option::is_none")]
+    pub lang: Option<String>,
+}
+
 #[derive(Clone)]
 pub struct FortniteApi {
     pub(crate) inner: Arc<ClientInner>,
@@ -156,9 +202,44 @@ impl FortniteApi {
             .await
     }
 
+    pub async fn emergency_notices(
+        &self,
+        params: FortniteEmergencyNoticesParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "fortnite-emergency-notices",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
+    }
+
     pub async fn enums(&self, params: FortniteEnumsParams) -> Result<ApiResponse, Error> {
         self.inner
             .call("fortnite-enums", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn game_content(
+        &self,
+        params: FortniteGameContentParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("fortnite-game-content", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn game_content_keys(
+        &self,
+        params: FortniteGameContentKeysParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "fortnite-game-content-keys",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 
@@ -225,6 +306,43 @@ impl FortniteApi {
     pub async fn islands(&self, params: FortniteIslandsParams) -> Result<ApiResponse, Error> {
         self.inner
             .call("fortnite-islands", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn news(&self, params: FortniteNewsParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("fortnite-news", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn playlist_info(
+        &self,
+        params: FortnitePlaylistInfoParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("fortnite-playlist-info", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn shop_sections(
+        &self,
+        params: FortniteShopSectionsParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("fortnite-shop-sections", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn tournament_info(
+        &self,
+        params: FortniteTournamentInfoParams,
+    ) -> Result<ApiResponse, Error> {
+        self.inner
+            .call(
+                "fortnite-tournament-info",
+                &params,
+                RequestOptions::default(),
+            )
             .await
     }
 }

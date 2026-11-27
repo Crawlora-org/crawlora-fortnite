@@ -2,13 +2,16 @@
 
 Generated from `openapi/public.json`. Deprecated, admin, and internal operations are excluded from this SDK contract.
 
-Total operations: `10`
+Total operations: `17`
 
 | Group | SDK method | Operation ID | HTTP | Params | Auth | Response | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | fortnite | `fortnite.ecosystemMetric` | `fortnite-ecosystem-metric` | `GET /fortnite/ecosystem-metric` | `interval` (query "day" \| "hour" \| "minute" required)<br>`metric` (query "in-client-peak-ccu" \| "in-match-peak-ccu" required)<br>`from` (query string)<br>`to` (query string) | `ApiKeyAuth` | `FortniteEcosystemMetricResponse` |  |
 | fortnite | `fortnite.ecosystemMetrics` | `fortnite-ecosystem-metrics` | `GET /fortnite/ecosystem-metrics` | `interval` (query "day" \| "hour" \| "minute" required)<br>`metrics` (query Array<"inMatchPeakCCU" \| "inClientPeakCCU">)<br>`from` (query string)<br>`to` (query string) | `ApiKeyAuth` | `FortniteEcosystemMetricsResponse` |  |
+| fortnite | `fortnite.emergencyNotices` | `fortnite-emergency-notices` | `GET /fortnite/emergency-notices` | `lang` (query "en" \| "ar" \| "de" \| "es" \| "es-419" \| "fr" \| "id" \| "it" \| "ja" \| "ko" \| "pl" \| "pt-BR" \| "ru" \| "th" \| "tr" \| "vi" \| "zh-CN" \| "zh-Hant") | `ApiKeyAuth` | `FortniteEmergencyNoticesResponse` |  |
 | fortnite | `fortnite.enums` | `fortnite-enums` | `GET /fortnite/enums` | none | `ApiKeyAuth` | `FortniteEnumsResponse` |  |
+| fortnite | `fortnite.gameContent` | `fortnite-game-content` | `GET /fortnite/game-content` | `key` (query string required)<br>`lang` (query "en" \| "ar" \| "de" \| "es" \| "es-419" \| "fr" \| "id" \| "it" \| "ja" \| "ko" \| "pl" \| "pt-BR" \| "ru" \| "th" \| "tr" \| "vi" \| "zh-CN" \| "zh-Hant") | `ApiKeyAuth` | `FortniteGameContentResponse` |  |
+| fortnite | `fortnite.gameContentKeys` | `fortnite-game-content-keys` | `GET /fortnite/game-content-keys` | `lang` (query "en" \| "ar" \| "de" \| "es" \| "es-419" \| "fr" \| "id" \| "it" \| "ja" \| "ko" \| "pl" \| "pt-BR" \| "ru" \| "th" \| "tr" \| "vi" \| "zh-CN" \| "zh-Hant") | `ApiKeyAuth` | `FortniteGameContentKeysResponse` |  |
 | fortnite | `fortnite.genreRankings` | `fortnite-genre-rankings` | `GET /fortnite/genre-rankings` | `slug` (query string required)<br>`at` (query string)<br>`after` (query string)<br>`before` (query string)<br>`size` (query number) | `ApiKeyAuth` | `FortniteGenreRankingsResponse` |  |
 | fortnite | `fortnite.genres` | `fortnite-genres` | `GET /fortnite/genres` | none | `ApiKeyAuth` | `FortniteGenresResponse` |  |
 | fortnite | `fortnite.island` | `fortnite-island` | `GET /fortnite/island` | `code` (query string required) | `ApiKeyAuth` | `FortniteIslandResponse` |  |
@@ -16,3 +19,7 @@ Total operations: `10`
 | fortnite | `fortnite.islandMetrics` | `fortnite-island-metrics` | `GET /fortnite/island-metrics` | `code` (query string required)<br>`interval` (query "day" \| "hour" \| "minute")<br>`metrics` (query Array<"averageMinutesPerPlayer" \| "peakCCU" \| "favorites" \| "minutesPlayed" \| "recommendations" \| "plays" \| "uniquePlayers" \| "retention">)<br>`from` (query string)<br>`to` (query string) | `ApiKeyAuth` | `FortniteIslandMetricsResponse` |  |
 | fortnite | `fortnite.islandRankings` | `fortnite-island-rankings` | `GET /fortnite/island-rankings` | `code` (query string required)<br>`from` (query string)<br>`to` (query string) | `ApiKeyAuth` | `FortniteIslandRankingsResponse` |  |
 | fortnite | `fortnite.islands` | `fortnite-islands` | `GET /fortnite/islands` | `after` (query string)<br>`before` (query string)<br>`size` (query number) | `ApiKeyAuth` | `FortniteIslandsResponse` |  |
+| fortnite | `fortnite.news` | `fortnite-news` | `GET /fortnite/news` | `lang` (query "en" \| "ar" \| "de" \| "es" \| "es-419" \| "fr" \| "id" \| "it" \| "ja" \| "ko" \| "pl" \| "pt-BR" \| "ru" \| "th" \| "tr" \| "vi" \| "zh-CN" \| "zh-Hant")<br>`section` (query "battleroyalenewsv2" \| "battleroyalenews" \| "creativenewsv2" \| "creativenews" \| "savetheworldnews") | `ApiKeyAuth` | `FortniteNewsResponse` |  |
+| fortnite | `fortnite.playlistInfo` | `fortnite-playlist-info` | `GET /fortnite/playlist-info` | `lang` (query "en" \| "ar" \| "de" \| "es" \| "es-419" \| "fr" \| "id" \| "it" \| "ja" \| "ko" \| "pl" \| "pt-BR" \| "ru" \| "th" \| "tr" \| "vi" \| "zh-CN" \| "zh-Hant") | `ApiKeyAuth` | `FortnitePlaylistInfoResponse` |  |
+| fortnite | `fortnite.shopSections` | `fortnite-shop-sections` | `GET /fortnite/shop-sections` | `lang` (query "en" \| "ar" \| "de" \| "es" \| "es-419" \| "fr" \| "id" \| "it" \| "ja" \| "ko" \| "pl" \| "pt-BR" \| "ru" \| "th" \| "tr" \| "vi" \| "zh-CN" \| "zh-Hant") | `ApiKeyAuth` | `FortniteShopSectionsResponse` |  |
+| fortnite | `fortnite.tournamentInfo` | `fortnite-tournament-info` | `GET /fortnite/tournament-info` | `lang` (query "en" \| "ar" \| "de" \| "es" \| "es-419" \| "fr" \| "id" \| "it" \| "ja" \| "ko" \| "pl" \| "pt-BR" \| "ru" \| "th" \| "tr" \| "vi" \| "zh-CN" \| "zh-Hant") | `ApiKeyAuth` | `FortniteTournamentInfoResponse` |  |

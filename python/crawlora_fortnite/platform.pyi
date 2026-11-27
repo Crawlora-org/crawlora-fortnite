@@ -34,14 +34,54 @@ ModelAppResponse = TypedDict('ModelAppResponse', {
     'msg': NotRequired[Any],
 }, total=False)
 
+ModelFortniteGameContentResponse = TypedDict('ModelFortniteGameContentResponse', {
+    'data': NotRequired[Any],
+    'key': NotRequired[str],
+    'lang': NotRequired[str],
+    'locale': NotRequired[str],
+    'page_last_modified': NotRequired[str],
+    'source_url': NotRequired[str],
+}, total=False)
+
 ModelFortniteResponse = TypedDict('ModelFortniteResponse', {
     'data': NotRequired[dict[str, Any]],
     'source_url': NotRequired[str],
 }, total=False)
 
+ModelFortniteGameContentKeysResponse = TypedDict('ModelFortniteGameContentKeysResponse', {
+    'active_date': NotRequired[str],
+    'keys': NotRequired[list[ModelFortniteGameContentKey]],
+    'lang': NotRequired[str],
+    'langs': NotRequired[list[ModelFortniteGameContentLang]],
+    'last_modified': NotRequired[str],
+    'locale': NotRequired[str],
+    'news_sections': NotRequired[list[str]],
+    'source_url': NotRequired[str],
+    'template_name': NotRequired[str],
+    'title': NotRequired[str],
+}, total=False)
+
+ModelFortniteGameContentLang = TypedDict('ModelFortniteGameContentLang', {
+    'lang': NotRequired[str],
+    'locale': NotRequired[str],
+}, total=False)
+
+ModelFortniteGameContentKey = TypedDict('ModelFortniteGameContentKey', {
+    'active_date': NotRequired[str],
+    'fields': NotRequired[list[str]],
+    'key': NotRequired[str],
+    'last_modified': NotRequired[str],
+    'locale': NotRequired[str],
+    'template_name': NotRequired[str],
+    'title': NotRequired[str],
+    'type': NotRequired[str],
+}, total=False)
+
 ModelFortniteEnumsResponse = TypedDict('ModelFortniteEnumsResponse', {
     'ecosystem_metric_paths': NotRequired[list[str]],
     'ecosystem_metrics': NotRequired[list[str]],
+    'game_content_langs': NotRequired[list[str]],
+    'game_news_sections': NotRequired[list[str]],
     'intervals': NotRequired[list[str]],
     'island_metric_paths': NotRequired[list[str]],
     'island_metrics': NotRequired[list[str]],
@@ -69,11 +109,36 @@ FortniteEcosystemMetricsParams = TypedDict('FortniteEcosystemMetricsParams', {
     'to': NotRequired[str],
 }, total=False)
 
+FortniteEmergencyNoticesResponse = Any
+FortniteEmergencyNoticesParams = TypedDict('FortniteEmergencyNoticesParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
 FortniteEnumsResponse = Any
 FortniteEnumsParams = TypedDict('FortniteEnumsParams', {
     '_response_type': NotRequired[ResponseType],
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
+}, total=False)
+
+FortniteGameContentResponse = Any
+FortniteGameContentParams = TypedDict('FortniteGameContentParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'key': Required[str],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
+FortniteGameContentKeysResponse = Any
+FortniteGameContentKeysParams = TypedDict('FortniteGameContentKeysParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
 }, total=False)
 
 FortniteGenreRankingsResponse = Any
@@ -147,6 +212,39 @@ FortniteIslandsParams = TypedDict('FortniteIslandsParams', {
     'size': NotRequired[int],
 }, total=False)
 
+FortniteNewsResponse = Any
+FortniteNewsParams = TypedDict('FortniteNewsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+    'section': NotRequired[Literal['battleroyalenewsv2', 'battleroyalenews', 'creativenewsv2', 'creativenews', 'savetheworldnews']],
+}, total=False)
+
+FortnitePlaylistInfoResponse = Any
+FortnitePlaylistInfoParams = TypedDict('FortnitePlaylistInfoParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
+FortniteShopSectionsResponse = Any
+FortniteShopSectionsParams = TypedDict('FortniteShopSectionsParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
+FortniteTournamentInfoResponse = Any
+FortniteTournamentInfoParams = TypedDict('FortniteTournamentInfoParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
 class FortniteGroup:
     @overload
     def ecosystem_metric(self, **params: Unpack[FortniteEcosystemMetricStreamParams]) -> BinaryIO: ...
@@ -161,11 +259,29 @@ class FortniteGroup:
     @overload
     def ecosystem_metrics(self, **params: Unpack[FortniteEcosystemMetricsDefaultParams]) -> FortniteEcosystemMetricsResponse: ...
     @overload
+    def emergency_notices(self, **params: Unpack[FortniteEmergencyNoticesStreamParams]) -> BinaryIO: ...
+    @overload
+    def emergency_notices(self, **params: Unpack[FortniteEmergencyNoticesTextResponseParams]) -> str: ...
+    @overload
+    def emergency_notices(self, **params: Unpack[FortniteEmergencyNoticesDefaultParams]) -> FortniteEmergencyNoticesResponse: ...
+    @overload
     def enums(self, **params: Unpack[FortniteEnumsStreamParams]) -> BinaryIO: ...
     @overload
     def enums(self, **params: Unpack[FortniteEnumsTextResponseParams]) -> str: ...
     @overload
     def enums(self, **params: Unpack[FortniteEnumsDefaultParams]) -> FortniteEnumsResponse: ...
+    @overload
+    def game_content(self, **params: Unpack[FortniteGameContentStreamParams]) -> BinaryIO: ...
+    @overload
+    def game_content(self, **params: Unpack[FortniteGameContentTextResponseParams]) -> str: ...
+    @overload
+    def game_content(self, **params: Unpack[FortniteGameContentDefaultParams]) -> FortniteGameContentResponse: ...
+    @overload
+    def game_content_keys(self, **params: Unpack[FortniteGameContentKeysStreamParams]) -> BinaryIO: ...
+    @overload
+    def game_content_keys(self, **params: Unpack[FortniteGameContentKeysTextResponseParams]) -> str: ...
+    @overload
+    def game_content_keys(self, **params: Unpack[FortniteGameContentKeysDefaultParams]) -> FortniteGameContentKeysResponse: ...
     @overload
     def genre_rankings(self, **params: Unpack[FortniteGenreRankingsStreamParams]) -> BinaryIO: ...
     @overload
@@ -208,11 +324,38 @@ class FortniteGroup:
     def islands(self, **params: Unpack[FortniteIslandsTextResponseParams]) -> str: ...
     @overload
     def islands(self, **params: Unpack[FortniteIslandsDefaultParams]) -> FortniteIslandsResponse: ...
+    @overload
+    def news(self, **params: Unpack[FortniteNewsStreamParams]) -> BinaryIO: ...
+    @overload
+    def news(self, **params: Unpack[FortniteNewsTextResponseParams]) -> str: ...
+    @overload
+    def news(self, **params: Unpack[FortniteNewsDefaultParams]) -> FortniteNewsResponse: ...
+    @overload
+    def playlist_info(self, **params: Unpack[FortnitePlaylistInfoStreamParams]) -> BinaryIO: ...
+    @overload
+    def playlist_info(self, **params: Unpack[FortnitePlaylistInfoTextResponseParams]) -> str: ...
+    @overload
+    def playlist_info(self, **params: Unpack[FortnitePlaylistInfoDefaultParams]) -> FortnitePlaylistInfoResponse: ...
+    @overload
+    def shop_sections(self, **params: Unpack[FortniteShopSectionsStreamParams]) -> BinaryIO: ...
+    @overload
+    def shop_sections(self, **params: Unpack[FortniteShopSectionsTextResponseParams]) -> str: ...
+    @overload
+    def shop_sections(self, **params: Unpack[FortniteShopSectionsDefaultParams]) -> FortniteShopSectionsResponse: ...
+    @overload
+    def tournament_info(self, **params: Unpack[FortniteTournamentInfoStreamParams]) -> BinaryIO: ...
+    @overload
+    def tournament_info(self, **params: Unpack[FortniteTournamentInfoTextResponseParams]) -> str: ...
+    @overload
+    def tournament_info(self, **params: Unpack[FortniteTournamentInfoDefaultParams]) -> FortniteTournamentInfoResponse: ...
 
 OperationId = Literal[
     'fortnite-ecosystem-metric',
     'fortnite-ecosystem-metrics',
+    'fortnite-emergency-notices',
     'fortnite-enums',
+    'fortnite-game-content',
+    'fortnite-game-content-keys',
     'fortnite-genre-rankings',
     'fortnite-genres',
     'fortnite-island',
@@ -220,6 +363,10 @@ OperationId = Literal[
     'fortnite-island-metrics',
     'fortnite-island-rankings',
     'fortnite-islands',
+    'fortnite-news',
+    'fortnite-playlist-info',
+    'fortnite-shop-sections',
+    'fortnite-tournament-info',
 ]
 
 class CrawloraClient:
@@ -331,6 +478,18 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['fortnite-emergency-notices'],
+        params: FortniteEmergencyNoticesParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FortniteEmergencyNoticesResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: Literal['fortnite-enums'],
         params: FortniteEnumsParams = ...,
         *,
@@ -340,6 +499,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> FortniteEnumsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['fortnite-game-content'],
+        params: FortniteGameContentParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FortniteGameContentResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['fortnite-game-content-keys'],
+        params: FortniteGameContentKeysParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FortniteGameContentKeysResponse: ...
     @overload
     def operation(
         self,
@@ -424,6 +607,54 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> FortniteIslandsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['fortnite-news'],
+        params: FortniteNewsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FortniteNewsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['fortnite-playlist-info'],
+        params: FortnitePlaylistInfoParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FortnitePlaylistInfoResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['fortnite-shop-sections'],
+        params: FortniteShopSectionsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FortniteShopSectionsResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['fortnite-tournament-info'],
+        params: FortniteTournamentInfoParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FortniteTournamentInfoResponse: ...
     @overload
     def operation(
         self,
@@ -463,6 +694,18 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['fortnite-emergency-notices'],
+        params: FortniteEmergencyNoticesParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FortniteEmergencyNoticesResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: Literal['fortnite-enums'],
         params: FortniteEnumsParams = ...,
         *,
@@ -472,6 +715,30 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> FortniteEnumsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['fortnite-game-content'],
+        params: FortniteGameContentParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FortniteGameContentResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['fortnite-game-content-keys'],
+        params: FortniteGameContentKeysParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FortniteGameContentKeysResponse: ...
     @overload
     def request(
         self,
@@ -556,6 +823,54 @@ class CrawloraClient:
         retries: int | None = ...,
         retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
     ) -> FortniteIslandsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['fortnite-news'],
+        params: FortniteNewsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FortniteNewsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['fortnite-playlist-info'],
+        params: FortnitePlaylistInfoParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FortnitePlaylistInfoResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['fortnite-shop-sections'],
+        params: FortniteShopSectionsParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FortniteShopSectionsResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['fortnite-tournament-info'],
+        params: FortniteTournamentInfoParams = ...,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> FortniteTournamentInfoResponse: ...
     @overload
     def request(
         self,
@@ -608,11 +923,29 @@ class FortniteClient(CrawloraClient):
     @overload
     def ecosystem_metrics(self, **params: Unpack[FortniteEcosystemMetricsDefaultParams]) -> FortniteEcosystemMetricsResponse: ...
     @overload
+    def emergency_notices(self, **params: Unpack[FortniteEmergencyNoticesStreamParams]) -> BinaryIO: ...
+    @overload
+    def emergency_notices(self, **params: Unpack[FortniteEmergencyNoticesTextResponseParams]) -> str: ...
+    @overload
+    def emergency_notices(self, **params: Unpack[FortniteEmergencyNoticesDefaultParams]) -> FortniteEmergencyNoticesResponse: ...
+    @overload
     def enums(self, **params: Unpack[FortniteEnumsStreamParams]) -> BinaryIO: ...
     @overload
     def enums(self, **params: Unpack[FortniteEnumsTextResponseParams]) -> str: ...
     @overload
     def enums(self, **params: Unpack[FortniteEnumsDefaultParams]) -> FortniteEnumsResponse: ...
+    @overload
+    def game_content(self, **params: Unpack[FortniteGameContentStreamParams]) -> BinaryIO: ...
+    @overload
+    def game_content(self, **params: Unpack[FortniteGameContentTextResponseParams]) -> str: ...
+    @overload
+    def game_content(self, **params: Unpack[FortniteGameContentDefaultParams]) -> FortniteGameContentResponse: ...
+    @overload
+    def game_content_keys(self, **params: Unpack[FortniteGameContentKeysStreamParams]) -> BinaryIO: ...
+    @overload
+    def game_content_keys(self, **params: Unpack[FortniteGameContentKeysTextResponseParams]) -> str: ...
+    @overload
+    def game_content_keys(self, **params: Unpack[FortniteGameContentKeysDefaultParams]) -> FortniteGameContentKeysResponse: ...
     @overload
     def genre_rankings(self, **params: Unpack[FortniteGenreRankingsStreamParams]) -> BinaryIO: ...
     @overload
@@ -655,6 +988,30 @@ class FortniteClient(CrawloraClient):
     def islands(self, **params: Unpack[FortniteIslandsTextResponseParams]) -> str: ...
     @overload
     def islands(self, **params: Unpack[FortniteIslandsDefaultParams]) -> FortniteIslandsResponse: ...
+    @overload
+    def news(self, **params: Unpack[FortniteNewsStreamParams]) -> BinaryIO: ...
+    @overload
+    def news(self, **params: Unpack[FortniteNewsTextResponseParams]) -> str: ...
+    @overload
+    def news(self, **params: Unpack[FortniteNewsDefaultParams]) -> FortniteNewsResponse: ...
+    @overload
+    def playlist_info(self, **params: Unpack[FortnitePlaylistInfoStreamParams]) -> BinaryIO: ...
+    @overload
+    def playlist_info(self, **params: Unpack[FortnitePlaylistInfoTextResponseParams]) -> str: ...
+    @overload
+    def playlist_info(self, **params: Unpack[FortnitePlaylistInfoDefaultParams]) -> FortnitePlaylistInfoResponse: ...
+    @overload
+    def shop_sections(self, **params: Unpack[FortniteShopSectionsStreamParams]) -> BinaryIO: ...
+    @overload
+    def shop_sections(self, **params: Unpack[FortniteShopSectionsTextResponseParams]) -> str: ...
+    @overload
+    def shop_sections(self, **params: Unpack[FortniteShopSectionsDefaultParams]) -> FortniteShopSectionsResponse: ...
+    @overload
+    def tournament_info(self, **params: Unpack[FortniteTournamentInfoStreamParams]) -> BinaryIO: ...
+    @overload
+    def tournament_info(self, **params: Unpack[FortniteTournamentInfoTextResponseParams]) -> str: ...
+    @overload
+    def tournament_info(self, **params: Unpack[FortniteTournamentInfoDefaultParams]) -> FortniteTournamentInfoResponse: ...
 
 class AsyncFortniteClient(AsyncCrawloraClient):
     async def __aenter__(self) -> AsyncFortniteClient: ...
@@ -672,11 +1029,29 @@ class AsyncFortniteClient(AsyncCrawloraClient):
     @overload
     async def ecosystem_metrics(self, **params: Unpack[FortniteEcosystemMetricsDefaultParams]) -> FortniteEcosystemMetricsResponse: ...
     @overload
+    async def emergency_notices(self, **params: Unpack[FortniteEmergencyNoticesStreamParams]) -> BinaryIO: ...
+    @overload
+    async def emergency_notices(self, **params: Unpack[FortniteEmergencyNoticesTextResponseParams]) -> str: ...
+    @overload
+    async def emergency_notices(self, **params: Unpack[FortniteEmergencyNoticesDefaultParams]) -> FortniteEmergencyNoticesResponse: ...
+    @overload
     async def enums(self, **params: Unpack[FortniteEnumsStreamParams]) -> BinaryIO: ...
     @overload
     async def enums(self, **params: Unpack[FortniteEnumsTextResponseParams]) -> str: ...
     @overload
     async def enums(self, **params: Unpack[FortniteEnumsDefaultParams]) -> FortniteEnumsResponse: ...
+    @overload
+    async def game_content(self, **params: Unpack[FortniteGameContentStreamParams]) -> BinaryIO: ...
+    @overload
+    async def game_content(self, **params: Unpack[FortniteGameContentTextResponseParams]) -> str: ...
+    @overload
+    async def game_content(self, **params: Unpack[FortniteGameContentDefaultParams]) -> FortniteGameContentResponse: ...
+    @overload
+    async def game_content_keys(self, **params: Unpack[FortniteGameContentKeysStreamParams]) -> BinaryIO: ...
+    @overload
+    async def game_content_keys(self, **params: Unpack[FortniteGameContentKeysTextResponseParams]) -> str: ...
+    @overload
+    async def game_content_keys(self, **params: Unpack[FortniteGameContentKeysDefaultParams]) -> FortniteGameContentKeysResponse: ...
     @overload
     async def genre_rankings(self, **params: Unpack[FortniteGenreRankingsStreamParams]) -> BinaryIO: ...
     @overload
@@ -719,6 +1094,30 @@ class AsyncFortniteClient(AsyncCrawloraClient):
     async def islands(self, **params: Unpack[FortniteIslandsTextResponseParams]) -> str: ...
     @overload
     async def islands(self, **params: Unpack[FortniteIslandsDefaultParams]) -> FortniteIslandsResponse: ...
+    @overload
+    async def news(self, **params: Unpack[FortniteNewsStreamParams]) -> BinaryIO: ...
+    @overload
+    async def news(self, **params: Unpack[FortniteNewsTextResponseParams]) -> str: ...
+    @overload
+    async def news(self, **params: Unpack[FortniteNewsDefaultParams]) -> FortniteNewsResponse: ...
+    @overload
+    async def playlist_info(self, **params: Unpack[FortnitePlaylistInfoStreamParams]) -> BinaryIO: ...
+    @overload
+    async def playlist_info(self, **params: Unpack[FortnitePlaylistInfoTextResponseParams]) -> str: ...
+    @overload
+    async def playlist_info(self, **params: Unpack[FortnitePlaylistInfoDefaultParams]) -> FortnitePlaylistInfoResponse: ...
+    @overload
+    async def shop_sections(self, **params: Unpack[FortniteShopSectionsStreamParams]) -> BinaryIO: ...
+    @overload
+    async def shop_sections(self, **params: Unpack[FortniteShopSectionsTextResponseParams]) -> str: ...
+    @overload
+    async def shop_sections(self, **params: Unpack[FortniteShopSectionsDefaultParams]) -> FortniteShopSectionsResponse: ...
+    @overload
+    async def tournament_info(self, **params: Unpack[FortniteTournamentInfoStreamParams]) -> BinaryIO: ...
+    @overload
+    async def tournament_info(self, **params: Unpack[FortniteTournamentInfoTextResponseParams]) -> str: ...
+    @overload
+    async def tournament_info(self, **params: Unpack[FortniteTournamentInfoDefaultParams]) -> FortniteTournamentInfoResponse: ...
 
 class _AsyncFortniteGroup:
     @overload
@@ -734,11 +1133,29 @@ class _AsyncFortniteGroup:
     @overload
     async def ecosystem_metrics(self, **params: Unpack[FortniteEcosystemMetricsDefaultParams]) -> FortniteEcosystemMetricsResponse: ...
     @overload
+    async def emergency_notices(self, **params: Unpack[FortniteEmergencyNoticesStreamParams]) -> BinaryIO: ...
+    @overload
+    async def emergency_notices(self, **params: Unpack[FortniteEmergencyNoticesTextResponseParams]) -> str: ...
+    @overload
+    async def emergency_notices(self, **params: Unpack[FortniteEmergencyNoticesDefaultParams]) -> FortniteEmergencyNoticesResponse: ...
+    @overload
     async def enums(self, **params: Unpack[FortniteEnumsStreamParams]) -> BinaryIO: ...
     @overload
     async def enums(self, **params: Unpack[FortniteEnumsTextResponseParams]) -> str: ...
     @overload
     async def enums(self, **params: Unpack[FortniteEnumsDefaultParams]) -> FortniteEnumsResponse: ...
+    @overload
+    async def game_content(self, **params: Unpack[FortniteGameContentStreamParams]) -> BinaryIO: ...
+    @overload
+    async def game_content(self, **params: Unpack[FortniteGameContentTextResponseParams]) -> str: ...
+    @overload
+    async def game_content(self, **params: Unpack[FortniteGameContentDefaultParams]) -> FortniteGameContentResponse: ...
+    @overload
+    async def game_content_keys(self, **params: Unpack[FortniteGameContentKeysStreamParams]) -> BinaryIO: ...
+    @overload
+    async def game_content_keys(self, **params: Unpack[FortniteGameContentKeysTextResponseParams]) -> str: ...
+    @overload
+    async def game_content_keys(self, **params: Unpack[FortniteGameContentKeysDefaultParams]) -> FortniteGameContentKeysResponse: ...
     @overload
     async def genre_rankings(self, **params: Unpack[FortniteGenreRankingsStreamParams]) -> BinaryIO: ...
     @overload
@@ -781,6 +1198,30 @@ class _AsyncFortniteGroup:
     async def islands(self, **params: Unpack[FortniteIslandsTextResponseParams]) -> str: ...
     @overload
     async def islands(self, **params: Unpack[FortniteIslandsDefaultParams]) -> FortniteIslandsResponse: ...
+    @overload
+    async def news(self, **params: Unpack[FortniteNewsStreamParams]) -> BinaryIO: ...
+    @overload
+    async def news(self, **params: Unpack[FortniteNewsTextResponseParams]) -> str: ...
+    @overload
+    async def news(self, **params: Unpack[FortniteNewsDefaultParams]) -> FortniteNewsResponse: ...
+    @overload
+    async def playlist_info(self, **params: Unpack[FortnitePlaylistInfoStreamParams]) -> BinaryIO: ...
+    @overload
+    async def playlist_info(self, **params: Unpack[FortnitePlaylistInfoTextResponseParams]) -> str: ...
+    @overload
+    async def playlist_info(self, **params: Unpack[FortnitePlaylistInfoDefaultParams]) -> FortnitePlaylistInfoResponse: ...
+    @overload
+    async def shop_sections(self, **params: Unpack[FortniteShopSectionsStreamParams]) -> BinaryIO: ...
+    @overload
+    async def shop_sections(self, **params: Unpack[FortniteShopSectionsTextResponseParams]) -> str: ...
+    @overload
+    async def shop_sections(self, **params: Unpack[FortniteShopSectionsDefaultParams]) -> FortniteShopSectionsResponse: ...
+    @overload
+    async def tournament_info(self, **params: Unpack[FortniteTournamentInfoStreamParams]) -> BinaryIO: ...
+    @overload
+    async def tournament_info(self, **params: Unpack[FortniteTournamentInfoTextResponseParams]) -> str: ...
+    @overload
+    async def tournament_info(self, **params: Unpack[FortniteTournamentInfoDefaultParams]) -> FortniteTournamentInfoResponse: ...
 
 FortniteEcosystemMetricDefaultParams = TypedDict('FortniteEcosystemMetricDefaultParams', {
     '_timeout': NotRequired[float],
@@ -842,6 +1283,27 @@ FortniteEcosystemMetricsStreamParams = TypedDict('FortniteEcosystemMetricsStream
     'to': NotRequired[str],
 }, total=False)
 
+FortniteEmergencyNoticesDefaultParams = TypedDict('FortniteEmergencyNoticesDefaultParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': NotRequired[Literal["auto", "json"]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
+FortniteEmergencyNoticesTextResponseParams = TypedDict('FortniteEmergencyNoticesTextResponseParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["text"]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
+FortniteEmergencyNoticesStreamParams = TypedDict('FortniteEmergencyNoticesStreamParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["stream"]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
 FortniteEnumsDefaultParams = TypedDict('FortniteEnumsDefaultParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
@@ -858,6 +1320,51 @@ FortniteEnumsStreamParams = TypedDict('FortniteEnumsStreamParams', {
     '_timeout': NotRequired[float],
     '_headers': NotRequired[Mapping[str, str]],
     '_response_type': Required[Literal["stream"]],
+}, total=False)
+
+FortniteGameContentDefaultParams = TypedDict('FortniteGameContentDefaultParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': NotRequired[Literal["auto", "json"]],
+    'key': Required[str],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
+FortniteGameContentTextResponseParams = TypedDict('FortniteGameContentTextResponseParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["text"]],
+    'key': Required[str],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
+FortniteGameContentStreamParams = TypedDict('FortniteGameContentStreamParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["stream"]],
+    'key': Required[str],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
+FortniteGameContentKeysDefaultParams = TypedDict('FortniteGameContentKeysDefaultParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': NotRequired[Literal["auto", "json"]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
+FortniteGameContentKeysTextResponseParams = TypedDict('FortniteGameContentKeysTextResponseParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["text"]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
+FortniteGameContentKeysStreamParams = TypedDict('FortniteGameContentKeysStreamParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["stream"]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
 }, total=False)
 
 FortniteGenreRankingsDefaultParams = TypedDict('FortniteGenreRankingsDefaultParams', {
@@ -1050,4 +1557,91 @@ FortniteIslandsStreamParams = TypedDict('FortniteIslandsStreamParams', {
     'after': NotRequired[str],
     'before': NotRequired[str],
     'size': NotRequired[int],
+}, total=False)
+
+FortniteNewsDefaultParams = TypedDict('FortniteNewsDefaultParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': NotRequired[Literal["auto", "json"]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+    'section': NotRequired[Literal['battleroyalenewsv2', 'battleroyalenews', 'creativenewsv2', 'creativenews', 'savetheworldnews']],
+}, total=False)
+
+FortniteNewsTextResponseParams = TypedDict('FortniteNewsTextResponseParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["text"]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+    'section': NotRequired[Literal['battleroyalenewsv2', 'battleroyalenews', 'creativenewsv2', 'creativenews', 'savetheworldnews']],
+}, total=False)
+
+FortniteNewsStreamParams = TypedDict('FortniteNewsStreamParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["stream"]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+    'section': NotRequired[Literal['battleroyalenewsv2', 'battleroyalenews', 'creativenewsv2', 'creativenews', 'savetheworldnews']],
+}, total=False)
+
+FortnitePlaylistInfoDefaultParams = TypedDict('FortnitePlaylistInfoDefaultParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': NotRequired[Literal["auto", "json"]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
+FortnitePlaylistInfoTextResponseParams = TypedDict('FortnitePlaylistInfoTextResponseParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["text"]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
+FortnitePlaylistInfoStreamParams = TypedDict('FortnitePlaylistInfoStreamParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["stream"]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
+FortniteShopSectionsDefaultParams = TypedDict('FortniteShopSectionsDefaultParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': NotRequired[Literal["auto", "json"]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
+FortniteShopSectionsTextResponseParams = TypedDict('FortniteShopSectionsTextResponseParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["text"]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
+FortniteShopSectionsStreamParams = TypedDict('FortniteShopSectionsStreamParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["stream"]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
+FortniteTournamentInfoDefaultParams = TypedDict('FortniteTournamentInfoDefaultParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': NotRequired[Literal["auto", "json"]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
+FortniteTournamentInfoTextResponseParams = TypedDict('FortniteTournamentInfoTextResponseParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["text"]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
+}, total=False)
+
+FortniteTournamentInfoStreamParams = TypedDict('FortniteTournamentInfoStreamParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["stream"]],
+    'lang': NotRequired[Literal['en', 'ar', 'de', 'es', 'es-419', 'fr', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'vi', 'zh-CN', 'zh-Hant']],
 }, total=False)

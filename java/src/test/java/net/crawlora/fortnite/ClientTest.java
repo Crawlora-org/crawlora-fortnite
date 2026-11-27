@@ -42,8 +42,8 @@ class ClientTest {
     @AfterEach void stopServer() { if (server != null) server.stop(0); }
 
     @Test void platformCatalogIsAnExactAllowlistAndExposesDirectMethod() throws Exception {
-        assertEquals(10, Client.OPERATION_IDS.size());
-        assertEquals(List.of("fortnite-ecosystem-metric", "fortnite-ecosystem-metrics", "fortnite-enums", "fortnite-genre-rankings", "fortnite-genres", "fortnite-island", "fortnite-island-metric", "fortnite-island-metrics", "fortnite-island-rankings", "fortnite-islands"), Client.OPERATION_IDS);
+        assertEquals(17, Client.OPERATION_IDS.size());
+        assertEquals(List.of("fortnite-ecosystem-metric", "fortnite-ecosystem-metrics", "fortnite-emergency-notices", "fortnite-enums", "fortnite-game-content", "fortnite-game-content-keys", "fortnite-genre-rankings", "fortnite-genres", "fortnite-island", "fortnite-island-metric", "fortnite-island-metrics", "fortnite-island-rankings", "fortnite-islands", "fortnite-news", "fortnite-playlist-info", "fortnite-shop-sections", "fortnite-tournament-info"), Client.OPERATION_IDS);
         assertEquals(new java.util.TreeSet<>(Client.OPERATION_IDS), new java.util.TreeSet<>(Client.operations().keySet()));
         assertEquals(Client.OPERATION_IDS.size(), new Client("key").getOperationCount());
         try (Client client = new Client("test-key", baseUrl, Duration.ofSeconds(2))) {

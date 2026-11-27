@@ -1,29 +1,43 @@
 {
   "platform": "fortnite",
-  "operationCount": 10,
+  "operationCount": 17,
   "operationIds": [
     "fortnite-ecosystem-metric",
     "fortnite-ecosystem-metrics",
+    "fortnite-emergency-notices",
     "fortnite-enums",
+    "fortnite-game-content",
+    "fortnite-game-content-keys",
     "fortnite-genre-rankings",
     "fortnite-genres",
     "fortnite-island",
     "fortnite-island-metric",
     "fortnite-island-metrics",
     "fortnite-island-rankings",
-    "fortnite-islands"
+    "fortnite-islands",
+    "fortnite-news",
+    "fortnite-playlist-info",
+    "fortnite-shop-sections",
+    "fortnite-tournament-info"
   ],
   "methods": {
     "ecosystem_metric": "fortnite-ecosystem-metric",
     "ecosystem_metrics": "fortnite-ecosystem-metrics",
+    "emergency_notices": "fortnite-emergency-notices",
     "enums": "fortnite-enums",
+    "game_content": "fortnite-game-content",
+    "game_content_keys": "fortnite-game-content-keys",
     "genre_rankings": "fortnite-genre-rankings",
     "genres": "fortnite-genres",
     "island": "fortnite-island",
     "island_metric": "fortnite-island-metric",
     "island_metrics": "fortnite-island-metrics",
     "island_rankings": "fortnite-island-rankings",
-    "islands": "fortnite-islands"
+    "islands": "fortnite-islands",
+    "news": "fortnite-news",
+    "playlist_info": "fortnite-playlist-info",
+    "shop_sections": "fortnite-shop-sections",
+    "tournament_info": "fortnite-tournament-info"
   },
   "operations": {
     "fortnite-ecosystem-metric": {
@@ -200,6 +214,75 @@
         "ApiKeyAuth"
       ]
     },
+    "fortnite-emergency-notices": {
+      "id": "fortnite-emergency-notices",
+      "method": "GET",
+      "path": "/fortnite/emergency-notices",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "ar",
+            "de",
+            "es",
+            "es-419",
+            "fr",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "vi",
+            "zh-CN",
+            "zh-Hant"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "CMS language; omit for the source default (en-US)",
+          "enum": [
+            "en",
+            "ar",
+            "de",
+            "es",
+            "es-419",
+            "fr",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "vi",
+            "zh-CN",
+            "zh-Hant"
+          ],
+          "in": "query",
+          "name": "lang",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
     "fortnite-enums": {
       "id": "fortnite-enums",
       "method": "GET",
@@ -209,6 +292,158 @@
       "bodyParam": null,
       "bodyRequired": false,
       "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "fortnite-game-content": {
+      "id": "fortnite-game-content",
+      "method": "GET",
+      "path": "/fortnite/game-content",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "key",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "ar",
+            "de",
+            "es",
+            "es-419",
+            "fr",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "vi",
+            "zh-CN",
+            "zh-Hant"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Exact top-level key from fortnite/game-content-keys",
+          "in": "query",
+          "name": "key",
+          "required": true,
+          "type": "string",
+          "x-example": "leaderboardinformation"
+        },
+        {
+          "description": "CMS language; omit for the source default (en-US)",
+          "enum": [
+            "en",
+            "ar",
+            "de",
+            "es",
+            "es-419",
+            "fr",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "vi",
+            "zh-CN",
+            "zh-Hant"
+          ],
+          "in": "query",
+          "name": "lang",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "fortnite-game-content-keys": {
+      "id": "fortnite-game-content-keys",
+      "method": "GET",
+      "path": "/fortnite/game-content-keys",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "ar",
+            "de",
+            "es",
+            "es-419",
+            "fr",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "vi",
+            "zh-CN",
+            "zh-Hant"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "CMS language; omit for the source default (en-US)",
+          "enum": [
+            "en",
+            "ar",
+            "de",
+            "es",
+            "es-419",
+            "fr",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "vi",
+            "zh-CN",
+            "zh-Hant"
+          ],
+          "in": "query",
+          "name": "lang",
+          "type": "string"
+        }
+      ],
       "produces": [
         "application/json"
       ],
@@ -654,6 +889,307 @@
           "in": "query",
           "name": "size",
           "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "fortnite-news": {
+      "id": "fortnite-news",
+      "method": "GET",
+      "path": "/fortnite/news",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "ar",
+            "de",
+            "es",
+            "es-419",
+            "fr",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "vi",
+            "zh-CN",
+            "zh-Hant"
+          ]
+        },
+        {
+          "name": "section",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "battleroyalenewsv2",
+            "battleroyalenews",
+            "creativenewsv2",
+            "creativenews",
+            "savetheworldnews"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "CMS language; omit for the source default (en-US)",
+          "enum": [
+            "en",
+            "ar",
+            "de",
+            "es",
+            "es-419",
+            "fr",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "vi",
+            "zh-CN",
+            "zh-Hant"
+          ],
+          "in": "query",
+          "name": "lang",
+          "type": "string"
+        },
+        {
+          "description": "News section; default battleroyalenewsv2",
+          "enum": [
+            "battleroyalenewsv2",
+            "battleroyalenews",
+            "creativenewsv2",
+            "creativenews",
+            "savetheworldnews"
+          ],
+          "in": "query",
+          "name": "section",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "fortnite-playlist-info": {
+      "id": "fortnite-playlist-info",
+      "method": "GET",
+      "path": "/fortnite/playlist-info",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "ar",
+            "de",
+            "es",
+            "es-419",
+            "fr",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "vi",
+            "zh-CN",
+            "zh-Hant"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "CMS language; omit for the source default (en-US)",
+          "enum": [
+            "en",
+            "ar",
+            "de",
+            "es",
+            "es-419",
+            "fr",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "vi",
+            "zh-CN",
+            "zh-Hant"
+          ],
+          "in": "query",
+          "name": "lang",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "fortnite-shop-sections": {
+      "id": "fortnite-shop-sections",
+      "method": "GET",
+      "path": "/fortnite/shop-sections",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "ar",
+            "de",
+            "es",
+            "es-419",
+            "fr",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "vi",
+            "zh-CN",
+            "zh-Hant"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "CMS language; omit for the source default (en-US)",
+          "enum": [
+            "en",
+            "ar",
+            "de",
+            "es",
+            "es-419",
+            "fr",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "vi",
+            "zh-CN",
+            "zh-Hant"
+          ],
+          "in": "query",
+          "name": "lang",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "fortnite-tournament-info": {
+      "id": "fortnite-tournament-info",
+      "method": "GET",
+      "path": "/fortnite/tournament-info",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "en",
+            "ar",
+            "de",
+            "es",
+            "es-419",
+            "fr",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "vi",
+            "zh-CN",
+            "zh-Hant"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "CMS language; omit for the source default (en-US)",
+          "enum": [
+            "en",
+            "ar",
+            "de",
+            "es",
+            "es-419",
+            "fr",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "pl",
+            "pt-BR",
+            "ru",
+            "th",
+            "tr",
+            "vi",
+            "zh-CN",
+            "zh-Hant"
+          ],
+          "in": "query",
+          "name": "lang",
+          "type": "string"
         }
       ],
       "produces": [

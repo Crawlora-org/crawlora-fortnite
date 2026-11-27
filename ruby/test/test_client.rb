@@ -20,7 +20,7 @@ class PlatformClientTest < Minitest::Test
     assert_equal 1, calls.length
     assert_includes calls.first[0], "/fortnite/"
     assert_equal ["test-key"], calls.first[1]["x-api-key"]
-    assert_equal 10, Crawlora::Fortnite::Client.operation_count
+    assert_equal 17, Crawlora::Fortnite::Client.operation_count
     default_client = Crawlora::Fortnite::Client.new(api_key: "test-key", transport: transport)
     assert_equal "https://api.crawlora.net/api/v1", default_client.base_url
     assert_raises(Crawlora::Fortnite::Errors::ClientError) do

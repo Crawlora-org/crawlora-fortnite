@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "crawlora-fortnite"
 version = "0.2.0"
-description = "Crawlora Fortnite API client with 17 endpoints for public island discovery, genres, rankings, and engagement metrics"
+description = "Python client for Crawlora's hosted Fortnite API. Access public island discovery, genres, rankings, and engagement metrics."
 readme = "README.md"
 keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "fortnite", "fortnite-api", "fortnite-scraper", "fortnite-data", "fortnite-public-island-discovery", "fortnite-genres", "fortnite-rankings", "fortnite-engagement-metrics"]
 requires-python = ">=3.10"

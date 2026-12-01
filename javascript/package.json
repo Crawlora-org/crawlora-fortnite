@@ -1,7 +1,7 @@
 {
   "name": "@crawlora-org/fortnite",
   "version": "0.2.0",
-  "description": "Crawlora Fortnite API client with 17 endpoints for public island discovery, genres, rankings, and engagement metrics",
+  "description": "JavaScript and TypeScript client for Crawlora's hosted Fortnite API. Access public island discovery, genres, rankings, and engagement metrics.",
   "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=fortnite-javascript-homepage",
   "bugs": { "url": "https://github.com/Crawlora-org/crawlora-fortnite/issues" },
   "keywords": ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "fortnite", "fortnite-api", "fortnite-scraper", "fortnite-data", "fortnite-public-island-discovery", "fortnite-genres", "fortnite-rankings", "fortnite-engagement-metrics"],

@@ -2,6 +2,8 @@
 
 This Ruby gem calls Crawlora's hosted Fortnite API at `https://api.crawlora.net/api/v1`. It exposes 17 endpoints covering public island discovery, genres, rankings, and engagement metrics; it does not call or scrape Fortnite directly. Requests require your Crawlora API key and use your account's service plan.
 
+[Try in Playground](https://crawlora.net/playground?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=fortnite-ruby-playground) · [Sign up](https://crawlora.net/signup?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=fortnite-ruby-signup) · [Get an API key](https://crawlora.net/app/api-keys?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=fortnite-ruby-api-keys) · [Pricing](https://crawlora.net/pricing?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=fortnite-ruby-pricing)
+
 ## Install
 
 ```ruby

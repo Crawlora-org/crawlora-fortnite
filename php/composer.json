@@ -1,6 +1,6 @@
 {
   "name": "crawlora/fortnite",
-  "description": "Crawlora Fortnite API client with 17 endpoints for public island discovery, genres, rankings, and engagement metrics",
+  "description": "PHP client for Crawlora's hosted Fortnite API. Access public island discovery, genres, rankings, and engagement metrics.",
   "keywords": [
     "crawlora",
     "api-client",
@@ -39,6 +39,6 @@
   "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=fortnite-php-homepage",
   "support": {
     "source": "https://github.com/Crawlora-org/crawlora-fortnite",
-    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=fortnite-php-api-docs"
+    "docs": "https://github.com/Crawlora-org/crawlora-fortnite/blob/main/php/README.md"
   }
 }

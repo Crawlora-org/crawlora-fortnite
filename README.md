@@ -2,6 +2,8 @@
 
 Official Crawlora client packages for the hosted Fortnite API. Access 17 API endpoints covering public island discovery, genres, rankings, and engagement metrics from JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust. These clients call Crawlora's hosted API; they do not scrape Fortnite locally. Requests use your Crawlora account and `CRAWLORA_API_KEY`; service usage follows your account billing plan. Crawlora is independent from and not affiliated with or endorsed by Fortnite or its owners.
 
+[Try in Playground](https://crawlora.net/playground?utm_source=github&utm_medium=referral&utm_campaign=platform-clients&utm_content=fortnite-repository-playground) · [Sign up](https://crawlora.net/signup?utm_source=github&utm_medium=referral&utm_campaign=platform-clients&utm_content=fortnite-repository-signup) · [Get an API key](https://crawlora.net/app/api-keys?utm_source=github&utm_medium=referral&utm_campaign=platform-clients&utm_content=fortnite-repository-api-keys) · [Pricing](https://crawlora.net/pricing?utm_source=github&utm_medium=referral&utm_campaign=platform-clients&utm_content=fortnite-repository-pricing)
+
 ## Language packages
 
 - JavaScript / TypeScript: [`@crawlora-org/fortnite`](javascript/README.md)
